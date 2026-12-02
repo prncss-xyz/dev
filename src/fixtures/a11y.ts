@@ -19,14 +19,14 @@ export const test = base.extend<{
 	makeAxeBuilder: () => AxeBuilder
 	analyzeAxe: () => Promise<AxeResults>
 }>({
-	makeAxeBuilder: async ({ page }, use) => {
-		await use(() => new AxeBuilder({ page }).withTags(axeTags))
+	makeAxeBuilder: async ({ page }, provide) => {
+		await provide(() => new AxeBuilder({ page }).withTags(axeTags))
 	},
 
-	analyzeAxe: async ({ page }, use, testInfo) => {
+	analyzeAxe: async ({ page }, provide, testInfo) => {
 		let run = 0
 
-		await use(async () => {
+		await provide(async () => {
 			run += 1
 			const results = await new AxeBuilder({ page }).withTags(axeTags).analyze()
 

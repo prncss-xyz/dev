@@ -16,7 +16,7 @@ const highlighterPromise = createHighlighter({
 
 let cachedHighlighter: Highlighter | null = null
 
-highlighterPromise.then((highlighter) => {
+void highlighterPromise.then((highlighter) => {
 	cachedHighlighter = highlighter
 })
 
@@ -67,7 +67,7 @@ export function Json({
 
 	useEffect(() => {
 		let active = true
-		highlighterPromise.then((highlighter) => {
+		void highlighterPromise.then((highlighter) => {
 			if (!active) return
 			setHighlighter(highlighter)
 		})
