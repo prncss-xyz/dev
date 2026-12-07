@@ -1,0 +1,17 @@
+@layer reset {
+	sub {
+		top: 0.5rem;
+	}
+	sup {
+		bottom: 0.5rem;
+	}
+	small,
+	sub,
+	sup {
+		font-size: 83%;
+	}
+
+	blockquote {
+		font-size: 92%;
+	}
+}

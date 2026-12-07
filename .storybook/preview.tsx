@@ -8,6 +8,7 @@ import { colors } from '../src/layouts/tokens/colors.stylex'
 import { fontFamilies } from '../src/layouts/tokens/fontFamilies.stylex'
 
 import '../src/pages/reset.css'
+import '../src/pages/globals.css'
 import '../src/pages/syntax-highlighting.css'
 
 
