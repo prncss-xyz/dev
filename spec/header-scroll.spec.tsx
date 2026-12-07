@@ -19,10 +19,17 @@ for (const width of [1280, 390]) {
 			return header.evaluate((element) => element.getBoundingClientRect().top)
 		}
 		async function scroll(y: number) {
-			await page.evaluate((value) => window.scrollTo(0, value), y)
-			await expect
-				.poll(() => page.evaluate(() => window.scrollY))
-				.toBeCloseTo(y, 0)
+			const scrolled = await page.evaluate(
+				(value) =>
+					new Promise<number>((resolve) => {
+						window.addEventListener('scroll', () => resolve(window.scrollY), {
+							once: true,
+						})
+						window.scrollTo(0, value)
+					}),
+				y,
+			)
+			expect(scrolled).toBeCloseTo(y, 0)
 		}
 		async function expectTop(y: number) {
 			await expect.poll(position).toBeCloseTo(y, 0)
