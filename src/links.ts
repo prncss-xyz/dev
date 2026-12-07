@@ -1,4 +1,4 @@
-import { tag } from './utils/tags'
+import { tag } from '@prncss-xyz/react-utils'
 
 export const links = [
 	tag('LinkedIn', 'https://www.linkedin.com/in/juliette-lamarche-2295a4248/'),

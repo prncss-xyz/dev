@@ -1,6 +1,5 @@
 import { expect, test } from '@playwright/test'
-
-import { noop } from '@/utils/messages/utils'
+import { noop } from '@prncss-xyz/react-utils'
 
 import { buildBasePath } from '../src/basePath'
 

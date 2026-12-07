@@ -13,6 +13,7 @@ catalog:
 
 minimumReleaseAgeExclude:
   - '@prncss-xyz/config@0.1.1'
+  - '@prncss-xyz/react-utils@0.1.3'
 
 overrides:
   vite@*: 'catalog:'

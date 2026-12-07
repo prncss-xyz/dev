@@ -1,9 +1,9 @@
 import {
+	configSingle,
 	createMessageCtx,
 	intl,
 	plural,
-} from './utils/messages/createMessageCtx'
-import { configSingle } from './utils/messages/createMessages'
+} from '@prncss-xyz/react-utils'
 
 export const createMessages = configSingle('en')
 
