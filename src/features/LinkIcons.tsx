@@ -1,6 +1,6 @@
-import type { IconType } from 'react-icons'
 import { FaBluesky, FaGithub, FaLinkedin, FaRss } from 'react-icons/fa6'
 
+import { IconLink } from '@/components/IconLink'
 import { Row } from '@/layouts/Box'
 import { links } from '@/links'
 import { basePath } from '@/meta'
@@ -10,35 +10,6 @@ const mediaIcons = {
 	GitHub: FaGithub,
 	BlueSky: FaBluesky,
 } as const
-
-function IconLink({
-	href,
-	title,
-	Icon,
-	type,
-}: {
-	href: string
-	title: string
-	Icon: IconType
-	type?: string
-}) {
-	return (
-		<Row
-			as='a'
-			href={href}
-			target='_blank'
-			rel='noreferrer'
-			title={title}
-			aria-label={title}
-			type={type}
-			align='baseline'
-			justify='center'
-			color='text'
-		>
-			<Icon aria-hidden='true' focusable='false' size={24} />
-		</Row>
-	)
-}
 
 export function LinkIcons() {
 	return (
