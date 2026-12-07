@@ -14,6 +14,10 @@ const styles = stylex.create({
 		color: colors.text,
 		overflowY: 'auto',
 		scrollbarWidth: 'none',
+		height: '100%',
+	},
+	body: {
+		height: '100%',
 	},
 })
 
@@ -23,7 +27,7 @@ export default async function RootElement({ children }: RootElementProps) {
 			<head>
 				<meta name='viewport' content='width=device-width, initial-scale=1' />
 			</head>
-			<body>{children}</body>
+			<body {...stylex.props(styles.body)}>{children}</body>
 		</html>
 	)
 }

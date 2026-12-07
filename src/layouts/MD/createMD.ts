@@ -20,6 +20,7 @@ import { unified } from 'unified'
 import { siteFontFamily, siteWebfontCssUrl } from '../../../fontConstants'
 import { embedWebfontCss } from '../../utils/embedWebfontCss'
 import { shikiThemes } from '../shiki'
+import { Img } from './Img'
 import { rehypeListDepth } from './listDepth'
 
 const svgDataUriPrefix = 'data:image/svg+xml,'
@@ -207,7 +208,11 @@ async function getParser(
 	if (Section) parser.use(rehypeSections)
 	return parser.use(rehypeReact, {
 		Fragment: prod.Fragment,
-		components: { ...components, ...(Section && { 'md-section': Section }) },
+		components: {
+			img: Img,
+			...components,
+			...(Section && { 'md-section': Section }),
+		},
 		jsx: prod.jsx,
 		jsxs: prod.jsxs,
 	})

@@ -66,7 +66,7 @@ export const ColWithGap: Story = {
 /** Space-between justification in a row. */
 export const JustifyBetween: Story = {
 	render: () => (
-		<Row justify='between' w='halfScreen' align='center'>
+		<Row justify='between' w='readable' align='center'>
 			<SwatchBox p={4}>Left</SwatchBox>
 			<SwatchBox p={4}>Right</SwatchBox>
 		</Row>

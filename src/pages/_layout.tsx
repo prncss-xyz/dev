@@ -91,7 +91,7 @@ export default async function RootLayout({
 		<Col
 			style={styles.root}
 			fontFamily='base'
-			minH='screen'
+			minH='full'
 			align='center'
 			justify='between'
 		>

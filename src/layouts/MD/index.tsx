@@ -3,7 +3,6 @@ import { Fragment } from 'react'
 import { Blockquote } from '../elements/Blockquote'
 import { H1, H2, H3 } from '../elements/Heading'
 import { Li, Ol, Ul } from '../elements/list'
-import { Img } from '../images/Img'
 import { A } from './A'
 import { createMD } from './createMD'
 import { P } from './P'
@@ -22,7 +21,6 @@ export const markdownElements = {
 	sub: Sub,
 	sup: Sup,
 	ul: Ul,
-	img: Img,
 }
 
 export const MD = createMD(markdownElements)

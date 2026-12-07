@@ -12,43 +12,31 @@ import { spaces } from './tokens/spaces.stylex'
 const heightVariants = stylex.create({
 	full: { height: sizes.full },
 	readable: { height: sizes.readable },
-	halfScreen: { height: '50vh' },
-	screen: { height: '100vh' },
 })
 
 const widthVariants = stylex.create({
 	full: { width: sizes.full },
 	readable: { width: sizes.readable },
-	halfScreen: { width: '50vw' },
-	screen: { width: '100vw' },
 })
 
 const minWidthVariants = stylex.create({
 	full: { minWidth: sizes.full },
 	readable: { minWidth: sizes.readable },
-	halfScreen: { minWidth: '50vw' },
-	screen: { minWidth: '100vw' },
 })
 
 const maxWidthVariants = stylex.create({
 	full: { maxWidth: sizes.full },
 	readable: { maxWidth: sizes.readable },
-	halfScreen: { maxWidth: '50vw' },
-	screen: { maxWidth: '100vw' },
 })
 
 const minHeightVariants = stylex.create({
 	full: { minHeight: sizes.full },
 	readable: { minHeight: sizes.readable },
-	halfScreen: { minHeight: '50vh' },
-	screen: { minHeight: '100vh' },
 })
 
 const maxHeightVariants = stylex.create({
 	full: { maxHeight: sizes.full },
 	readable: { maxHeight: sizes.readable },
-	halfScreen: { maxHeight: '50vh' },
-	screen: { maxHeight: '100vh' },
 })
 
 const flexVariants = stylex.create({
@@ -252,7 +240,7 @@ const fontWeightVariants = stylex.create({
 const fontVariants = stylex.create({
 	italic: { fontStyle: 'italic' },
 	underline: { textDecoration: 'underline' },
-	monospace: { fontFamily: fontFamilies.monospace },
+	monospace: { fontFamily: 'monospace' },
 })
 
 const gapVariants = stylex.create({

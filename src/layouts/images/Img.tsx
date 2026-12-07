@@ -6,7 +6,9 @@ import { ImageWithPlaceHolder } from './ImageWithPlaceHolder'
 
 const styles = stylex.create({
 	container: {
+		display: 'inline-grid',
 		flexGrow: 0,
+		placeItems: 'center',
 		width: '100%',
 	},
 	image: {
@@ -17,52 +19,34 @@ const styles = stylex.create({
 		objectFit: 'contain',
 		width: 'auto',
 	},
-	fallbackImage: {
-		display: 'block',
-		height: 'auto',
-		maxHeight: '50vh',
-		maxWidth: '100%',
-		objectFit: 'contain',
-		width: 'auto',
-		marginInline: 'auto',
-	},
 })
 
+/**
+ * Size constraints (`style`, `maxH`, `maxW`, ...) apply to the container and
+ * propagate to the image, whether it is responsive or a fallback.
+ */
 export async function Img({
 	alt,
 	src,
 	style,
 	...rest
-}: BoxProps<'span'> & BoxProps<'img'>) {
-	if (src) {
-		if (src.startsWith('data:'))
-			return (
-				<Box
-					as='img'
-					alt={alt}
-					src={src}
-					{...rest}
-					{...stylex.props([styles.fallbackImage, style])}
-				/>
-			)
-		const image = await getResponsiveImage(src, alt).catch(() => null)
-		return image ? (
+}: BoxProps<'span'> & { alt?: string; src?: string }) {
+	if (!src) return null
+	const image = src.startsWith('data:')
+		? null
+		: await getResponsiveImage(src, alt).catch(() => null)
+	if (image)
+		return (
 			<ImageWithPlaceHolder
 				image={image}
 				imgStyle={styles.image}
-				maxH='halfScreen'
 				{...rest}
 				style={[styles.container, style]}
 			/>
-		) : (
-			<Box
-				as='img'
-				alt={alt}
-				src={src}
-				{...rest}
-				{...stylex.props([styles.fallbackImage, style])}
-			/>
 		)
-	}
-	return null
+	return (
+		<Box as='span' {...rest} style={[styles.container, style]}>
+			<img alt={alt} src={src} {...stylex.props(styles.image)} />
+		</Box>
+	)
 }
