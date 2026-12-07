@@ -62,7 +62,7 @@
 		"@content-collections/core": "^0.15.3",
 		"@content-collections/vite": "^0.3.1",
 		"@playwright/test": "1.63.0",
-		"@prncss-xyz/config": "^0.1.1",
+		"@prncss-xyz/config": "^0.3.0",
 		"@storybook/addon-essentials": "^8.6.18",
 		"@storybook/addon-interactions": "^8.6.18",
 		"@storybook/react": "^10.6.1",

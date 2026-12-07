@@ -1,6 +1,7 @@
 import { fileURLToPath } from 'node:url'
 
 import contentCollections from '@content-collections/vite'
+import injectWebfontToCss from '@prncss-xyz/config/vite/inject-webfont-to-css'
 import stylex from '@stylexjs/unplugin'
 import react from '@vitejs/plugin-react'
 import { ViteWebfontDownload } from 'vite-plugin-webfont-dl'
@@ -14,7 +15,6 @@ import {
 	stylexLightningCssOptions,
 	stylexRootCssInjectionTarget,
 } from './stylex.config'
-import injectWebfontToCss from './vite-plugins/inject-webfont-to-css'
 
 export default defineConfig({
 	build: {
@@ -53,7 +53,7 @@ export default defineConfig({
 			isEnabled: () => !process.env.VITEST,
 		}),
 		ViteWebfontDownload(viteWebfontDownloadConfig),
-		injectWebfontToCss,
+		injectWebfontToCss(),
 	],
 	resolve: {
 		alias: {
@@ -83,7 +83,6 @@ export default defineConfig({
 					input: [
 						'tsconfig.json',
 						'vite.config.ts',
-						'vite-plugins/**/*.{ts,tsx}',
 						'package.json',
 						'pnpm-workspace.yaml',
 						'content/**',
@@ -97,7 +96,6 @@ export default defineConfig({
 					input: [
 						'tsconfig.json',
 						'vite.config.ts',
-						'vite-plugins/**/*.{ts,tsx}',
 						'package.json',
 						'pnpm-workspace.yaml',
 						'content/**',
@@ -112,7 +110,6 @@ export default defineConfig({
 					input: [
 						'tsconfig.json',
 						'vite.config.ts',
-						'vite-plugins/**/*.{ts,tsx}',
 						'package.json',
 						'pnpm-workspace.yaml',
 						'content/**',
@@ -126,7 +123,6 @@ export default defineConfig({
 					input: [
 						'tsconfig.json',
 						'vite.config.ts',
-						'vite-plugins/**/*.{ts,tsx}',
 						'package.json',
 						'pnpm-workspace.yaml',
 						'content/**',
@@ -147,7 +143,6 @@ export default defineConfig({
 					input: [
 						'tsconfig.json',
 						'vite.config.ts',
-						'vite-plugins/**/*.{ts,tsx}',
 						'package.json',
 						'pnpm-workspace.yaml',
 						'content/**',

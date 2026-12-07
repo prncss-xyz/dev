@@ -10,7 +10,7 @@ const lintConfig: OxlintConfig = {
 	jsPlugins: [
 		{
 			name: 'max-file-length',
-			specifier: './oxlint-plugins/max-file-length.ts',
+			specifier: '@prncss-xyz/config/oxlint/max-file-length',
 		},
 	],
 	rules: {
