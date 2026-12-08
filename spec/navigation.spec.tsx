@@ -1,7 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { noop } from '@prncss-xyz/react-utils'
-
-import { buildBasePath } from '../src/basePath'
+import { noop, buildBasePath } from '@prncss-xyz/react-utils'
 
 test('navigation highlights the destination before its page loads', async ({
 	page,

@@ -1,8 +1,8 @@
+import { mdToText } from '@prncss-xyz/react-utils/markdown'
 import { allBlogs, settings } from 'content-collections'
 import { Feed } from 'feed'
 
 import { mdToHtml } from '@/layouts/elements/MD'
-import { mdToText } from '@/layouts/MD/createMD'
 import { basePath, baseUrl } from '@/meta'
 
 const { title, description } = settings

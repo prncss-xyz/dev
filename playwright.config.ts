@@ -1,8 +1,7 @@
 import { execSync } from 'node:child_process'
 
 import { defineConfig, devices } from '@playwright/test'
-
-import { buildBasePath } from './src/basePath'
+import { buildBasePath } from '@prncss-xyz/react-utils'
 
 // Playwright runs in Node, not Vite, so it reads VITE_BASE_PATH from
 // process.env (set by the workflow) and reuses the same formula as

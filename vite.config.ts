@@ -1,6 +1,7 @@
 import { fileURLToPath } from 'node:url'
 
 import contentCollections from '@content-collections/vite'
+import { buildBasePath } from '@prncss-xyz/react-utils'
 import injectWebfontToCss from '@prncss-xyz/react-utils/vite/inject-webfont-to-css'
 import stylex from '@stylexjs/unplugin'
 import react from '@vitejs/plugin-react'
@@ -10,7 +11,6 @@ import { defineConfig } from 'vite-plus'
 import { viteWebfontDownloadConfig } from './fontConstants'
 import fmt from './oxfmt.config'
 import lint from './oxlint.config'
-import { buildBasePath } from './src/basePath'
 import {
 	stylexLightningCssOptions,
 	stylexRootCssInjectionTarget,

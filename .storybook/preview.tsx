@@ -3,7 +3,7 @@ import { Suspense } from 'react'
 import type { Preview, Decorator } from '@storybook/react'
 import * as stylex from '@stylexjs/stylex'
 
-import { DevStyleXInject } from '../src/layouts/DevStyleXInject'
+import { DevStyleXInject } from '@prncss-xyz/react-utils'
 import { colors } from '../src/layouts/tokens/colors.stylex'
 import { fontFamilies } from '../src/layouts/tokens/fontFamilies.stylex'
 

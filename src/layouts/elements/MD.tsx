@@ -1,9 +1,9 @@
+import { createMarkdown } from '@prncss-xyz/react-utils/markdown'
 import * as stylex from '@stylexjs/stylex'
 import { type ComponentProps, Fragment } from 'react'
 
 import { siteFontFamily, siteWebfontCssUrl } from '../../../fontConstants'
 import { embedWebfontCss } from '../../utils/embedWebfontCss'
-import { createMarkdown } from '../MD/createMD'
 import { A } from './A'
 import { Blockquote } from './Blockquote'
 import { H1, H2, H3 } from './Heading'
@@ -19,11 +19,12 @@ const styles = stylex.create({
 	},
 })
 
-function Img({ style, ...rest }: ComponentProps<typeof BaseImg>) {
-	return <BaseImg {...rest} style={[styles.img, style]} />
+function Img(props: ComponentProps<typeof BaseImg>) {
+	return <BaseImg {...props} {...stylex.props(styles.img)} />
 }
 
 export const { createMD, mdToHtml } = createMarkdown({
+	chromiumExecutablePath: process.env.CI ? undefined : '/usr/bin/chromium',
 	fontFamily: siteFontFamily,
 	getFontCss: (text) =>
 		embedWebfontCss(

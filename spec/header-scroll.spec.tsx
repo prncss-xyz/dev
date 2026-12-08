@@ -1,6 +1,5 @@
 import { expect, test } from '@playwright/test'
-
-import { buildBasePath } from '../src/basePath'
+import { buildBasePath } from '@prncss-xyz/react-utils'
 
 for (const width of [1280, 390]) {
 	test(`navbar follows scroll direction at ${width}px`, async ({ page }) => {
