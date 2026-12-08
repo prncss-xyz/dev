@@ -7,15 +7,6 @@ const lintConfig: OxlintConfig = {
 	extends: [core, react, stylex],
 	ignorePatterns,
 	plugins: [],
-	jsPlugins: [
-		{
-			name: 'max-file-length',
-			specifier: '@prncss-xyz/config/oxlint/max-file-length',
-		},
-	],
-	rules: {
-		'max-file-length/max-file-length': ['error', { utf16: 20_000 }],
-	},
 	settings: {
 		react: {
 			version: '19.2.3',

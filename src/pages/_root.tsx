@@ -3,7 +3,7 @@ import type { ReactNode } from 'react'
 
 import { colors } from '@/layouts/tokens/colors.stylex'
 
-import './reset.css'
+import '@prncss-xyz/react-utils/reset.css'
 import './globals.css'
 import './syntax-highlighting.css'
 

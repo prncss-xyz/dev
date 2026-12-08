@@ -10,7 +10,7 @@ const DEV_WEBFONT_CSS_PATH = '/@webfonts/webfonts.css'
 
 /**
  * In Waku (app) dev and in the Storybook build, the reset stylesheet
- * (`@layer reset { ... }` from `src/pages/reset.css`) lands before the StyleX
+ * (`@layer reset { ... }` from `@prncss-xyz/react-utils/reset.css`) lands before the StyleX
  * stylesheet, so `@layer reset` is the first-declared cascade layer and ends up
  * with the lowest precedence — StyleX's `@layer priorityN` rules (and unlayered
  * priority-0 rules) correctly override the reset.

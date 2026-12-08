@@ -12,8 +12,8 @@ catalog:
   '@vitest/coverage-v8': 5.1.1
 
 minimumReleaseAgeExclude:
-  - '@prncss-xyz/config@0.1.1 || 0.3.0'
-  - '@prncss-xyz/react-utils@0.1.3'
+  - '@prncss-xyz/config@0.4.0'
+  - '@prncss-xyz/react-utils@0.3.0'
 
 overrides:
   vite@*: 'catalog:'
