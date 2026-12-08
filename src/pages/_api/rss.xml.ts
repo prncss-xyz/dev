@@ -1,7 +1,8 @@
 import { allBlogs, settings } from 'content-collections'
 import { Feed } from 'feed'
 
-import { mdToHtml, mdToText } from '@/layouts/MD/createMD'
+import { mdToHtml } from '@/layouts/elements/MD'
+import { mdToText } from '@/layouts/MD/createMD'
 import { basePath, baseUrl } from '@/meta'
 
 const { title, description } = settings

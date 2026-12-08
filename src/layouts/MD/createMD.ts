@@ -14,13 +14,9 @@ import breaks from 'remark-breaks'
 import remarkGfm from 'remark-gfm'
 import parse from 'remark-parse'
 import remarkRehype from 'remark-rehype'
-import { createHighlighter } from 'shiki'
+import { type BundledTheme, createHighlighter } from 'shiki'
 import { unified } from 'unified'
 
-import { siteFontFamily, siteWebfontCssUrl } from '../../../fontConstants'
-import { embedWebfontCss } from '../../utils/embedWebfontCss'
-import { shikiThemes } from '../shiki'
-import { Img } from './Img'
 import { rehypeListDepth } from './listDepth'
 
 const svgDataUriPrefix = 'data:image/svg+xml,'
@@ -64,7 +60,6 @@ function rehypePrepareMermaidSvg(fontCss: string) {
 	}
 }
 
-const mermaidFontCssPromises = new Map<string, Promise<string>>()
 const mermaidCodeBlockPattern =
 	/(?:^|\n)(`{3,}|~{3,})mermaid[^\n]*\n([\s\S]*?)\n\1(?=\n|$)/g
 
@@ -76,42 +71,6 @@ function getMermaidDiagramText(markdown: string) {
 	return [...new Set(diagrams.join(''))].join('')
 }
 
-function getMermaidFontCss(diagramText: string) {
-	const cssUrl = `${siteWebfontCssUrl}&text=${encodeURIComponent(diagramText)}`
-	let promise = mermaidFontCssPromises.get(cssUrl)
-	if (!promise) {
-		promise = embedWebfontCss(cssUrl, siteFontFamily, diagramText)
-		mermaidFontCssPromises.set(cssUrl, promise)
-	}
-	return promise
-}
-
-const highlighter = createHighlighter({
-	langs: [
-		'tsx',
-		'typescript',
-		'javascript',
-		'jsx',
-		'json',
-		'bash',
-		'css',
-		'html',
-		'markdown',
-		'diff',
-	],
-	themes: ['github-light', 'github-dark'],
-})
-
-const prettyCodeOptions = {
-	defaultLang: {
-		block: 'txt',
-		inline: 'txt',
-	},
-	getHighlighter: () => highlighter,
-	keepBackground: false,
-	theme: shikiThemes,
-} satisfies PrettyCodeOptions
-
 function createMdParser() {
 	return unified().use(parse).use(remarkGfm).use(breaks).use(remarkRehype, {})
 }
@@ -121,44 +80,6 @@ const toTextParser = createMdParser()
 export async function mdToText(children: string) {
 	const tree = await toTextParser.run(toTextParser.parse(children))
 	return hastToString(tree)
-}
-
-async function createParser(markdown: string) {
-	const parser = createMdParser().use(rehypeSanitize).use(rehypeListDepth)
-	const mermaidDiagramText = getMermaidDiagramText(markdown)
-	if (mermaidDiagramText) {
-		const mermaidFontCss = await getMermaidFontCss(mermaidDiagramText)
-		const mermaidFontCssUrl = `data:text/css;base64,${Buffer.from(
-			mermaidFontCss,
-		).toString('base64')}`
-		const mermaidConfig = {
-			htmlLabels: false,
-			fontFamily: siteFontFamily,
-			themeVariables: {
-				fontFamily: siteFontFamily,
-			},
-		}
-		parser
-			.use(rehypeMermaid, {
-				strategy: 'img-svg',
-				css: mermaidFontCssUrl,
-				// `img-svg` is isolated from the page, so both themes need native SVG
-				// labels and the explicitly loaded site font.
-				mermaidConfig,
-				dark: {
-					...mermaidConfig,
-					theme: 'dark',
-				},
-				launchOptions: {
-					// Diagrams only need SVG layout. Avoid GPU initialization in the
-					// headless renderer, which can stall local file navigation.
-					args: ['--disable-gpu'],
-					...(!process.env.CI && { executablePath: '/usr/bin/chromium' }),
-				},
-			})
-			.use(rehypePrepareMermaidSvg(mermaidFontCss))
-	}
-	return parser.use(rehypePrettyCode, prettyCodeOptions)
 }
 
 type SectionProps = { children?: ReactNode; index: number }
@@ -199,37 +120,128 @@ function rehypeSections() {
 	}
 }
 
-async function getParser(
-	components: Partial<Components>,
-	markdown: string,
-	Section?: ComponentType<SectionProps>,
-) {
-	const parser = await createParser(markdown)
-	if (Section) parser.use(rehypeSections)
-	return parser.use(rehypeReact, {
-		Fragment: prod.Fragment,
-		components: {
-			img: Img,
-			...components,
-			...(Section && { 'md-section': Section }),
-		},
-		jsx: prod.jsx,
-		jsxs: prod.jsxs,
+export type MarkdownOptions = {
+	fontFamily: string
+	getFontCss: (text: string) => Promise<string>
+	shikiThemes: { light: BundledTheme; dark: BundledTheme }
+}
+
+export function createMarkdown({
+	fontFamily,
+	getFontCss,
+	shikiThemes,
+}: MarkdownOptions) {
+	const fontCssPromises = new Map<string, Promise<string>>()
+
+	function getMermaidFontCss(diagramText: string) {
+		let promise = fontCssPromises.get(diagramText)
+		if (!promise) {
+			promise = getFontCss(diagramText)
+			fontCssPromises.set(diagramText, promise)
+		}
+		return promise
+	}
+
+	const highlighter = createHighlighter({
+		langs: [
+			'tsx',
+			'typescript',
+			'javascript',
+			'jsx',
+			'json',
+			'bash',
+			'css',
+			'html',
+			'markdown',
+			'diff',
+		],
+		themes: [shikiThemes.light, shikiThemes.dark],
 	})
-}
 
-export async function mdToHtml(md: string) {
-	const result = await (await createParser(md)).use(rehypeStringify).process(md)
-	return String(result)
-}
+	const prettyCodeOptions = {
+		defaultLang: {
+			block: 'txt',
+			inline: 'txt',
+		},
+		getHighlighter: () => highlighter,
+		keepBackground: false,
+		theme: shikiThemes,
+	} satisfies PrettyCodeOptions
 
-export function createMD(
-	defaultComponents: Partial<Components>,
-	Section?: ComponentType<SectionProps>,
-) {
-	return async function MD({ children }: { children: string }) {
-		const parser = await getParser(defaultComponents, children, Section)
-		const { result } = await parser.process(children)
-		return result
+	async function createParser(markdown: string) {
+		const parser = createMdParser().use(rehypeSanitize).use(rehypeListDepth)
+		const mermaidDiagramText = getMermaidDiagramText(markdown)
+		if (mermaidDiagramText) {
+			const mermaidFontCss = await getMermaidFontCss(mermaidDiagramText)
+			const mermaidFontCssUrl = `data:text/css;base64,${Buffer.from(
+				mermaidFontCss,
+			).toString('base64')}`
+			const mermaidConfig = {
+				htmlLabels: false,
+				fontFamily,
+				themeVariables: {
+					fontFamily,
+				},
+			}
+			parser
+				.use(rehypeMermaid, {
+					strategy: 'img-svg',
+					css: mermaidFontCssUrl,
+					// `img-svg` is isolated from the page, so both themes need native SVG
+					// labels and the explicitly loaded site font.
+					mermaidConfig,
+					dark: {
+						...mermaidConfig,
+						theme: 'dark',
+					},
+					launchOptions: {
+						// Diagrams only need SVG layout. Avoid GPU initialization in the
+						// headless renderer, which can stall local file navigation.
+						args: ['--disable-gpu'],
+						...(!process.env.CI && { executablePath: '/usr/bin/chromium' }),
+					},
+				})
+				.use(rehypePrepareMermaidSvg(mermaidFontCss))
+		}
+		return parser.use(rehypePrettyCode, prettyCodeOptions)
+	}
+
+	async function getParser(
+		components: Partial<Components>,
+		markdown: string,
+		Section?: ComponentType<SectionProps>,
+	) {
+		const parser = await createParser(markdown)
+		if (Section) parser.use(rehypeSections)
+		return parser.use(rehypeReact, {
+			Fragment: prod.Fragment,
+			components: {
+				...components,
+				...(Section && { 'md-section': Section }),
+			},
+			jsx: prod.jsx,
+			jsxs: prod.jsxs,
+		})
+	}
+
+	return {
+		createMD(
+			defaultComponents: Partial<Components>,
+			Section?: ComponentType<SectionProps>,
+		) {
+			return async function MD({ children }: { children: string }) {
+				const parser = await getParser(defaultComponents, children, Section)
+				const { result } = await parser.process(children)
+				return result
+			}
+		},
+		async mdToHtml(md: string) {
+			const result = await (
+				await createParser(md)
+			)
+				.use(rehypeStringify)
+				.process(md)
+			return String(result)
+		},
 	}
 }

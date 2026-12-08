@@ -1,10 +1,14 @@
 import { createElement, type ReactNode } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
-import { describe, expect, test, vi } from 'vite-plus/test'
+import { describe, expect, test } from 'vite-plus/test'
 
-import { createMD, mdToHtml, mdToText } from './createMD'
+import { createMarkdown, mdToText } from './createMD'
 
-vi.mock('./Img', () => ({ Img: () => null }))
+const { createMD, mdToHtml } = createMarkdown({
+	fontFamily: 'Test',
+	getFontCss: async () => '',
+	shikiThemes: { light: 'github-light', dark: 'github-dark' },
+})
 
 describe('createMD sections', () => {
 	function Section({

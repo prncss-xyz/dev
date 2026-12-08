@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react'
 
 import { Col } from '../Box'
-import { JsonPre } from './JsonPre'
+import { JsonPre } from './Json'
 
 const meta: Meta<typeof JsonPre> = {
 	title: 'Layouts/Elements/Json',

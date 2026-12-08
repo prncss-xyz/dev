@@ -3,8 +3,7 @@ import type { ReactNode } from 'react'
 
 import { PageMeta } from '@/components/PageMeta'
 import { Box } from '@/layouts/Box'
-import { markdownElements } from '@/layouts/MD'
-import { createMD } from '@/layouts/MD/createMD'
+import { createMD, markdownElements } from '@/layouts/elements/MD'
 import { colors } from '@/layouts/tokens/colors.stylex'
 import { getPage } from '@/utils/getPage'
 

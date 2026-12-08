@@ -1,7 +1,7 @@
 import * as stylex from '@stylexjs/stylex'
 
-import { type ReElemProps } from '../MD/types'
 import { spaces } from '../tokens/spaces.stylex'
+import { type ReElemProps } from './types'
 
 const styles = stylex.create({
 	base: {

@@ -1,5 +1,10 @@
+'use client'
+
 import { Box, type BoxProps } from '../Box'
-import { JsonPre } from './JsonPre'
+import { createJsonPre } from '../MD/JsonPre'
+import { shikiThemes } from './shiki'
+
+export const JsonPre = createJsonPre(shikiThemes)
 
 export function Json({
 	u,

@@ -7,7 +7,7 @@ const page = getPage('blog')
 import { PageMeta } from '@/components/PageMeta'
 import { Col } from '@/layouts/Box'
 import { H2 } from '@/layouts/elements/Heading'
-import { MD } from '@/layouts/MD'
+import { MD } from '@/layouts/elements/MD'
 import { globalMessages } from '@/messages'
 import { getPage } from '@/utils/getPage'
 
