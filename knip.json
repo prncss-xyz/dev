@@ -10,7 +10,7 @@
 		"src/messages.ts",
 		"src/pages.gen.ts",
 		"src/layouts/MD/*",
-		"src/layouts/images/*",
+		"src/layouts/elements/Img/*",
 		"src/layouts/elements/*",
 		"src/layouts/Header.tsx",
 		"src/layouts/tokens/*.stylex.ts",

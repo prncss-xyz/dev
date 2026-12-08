@@ -5,15 +5,15 @@ import { join } from 'node:path'
 import sharp from 'sharp'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vite-plus/test'
 
-import { basePath } from '@/meta'
-
-import { getResponsiveImage } from './getResponsiveImage'
+import { createResponsiveImage } from './createResponsiveImage'
 
 const remoteUrl = 'https://example.com/cat.png'
+const publicPrefix = '/base/gen/'
 
 let cacheRoot = ''
 let emittedDir = ''
 let testRoot = ''
+let getResponsiveImage: ReturnType<typeof createResponsiveImage>
 
 async function readFiles(directory: string) {
 	try {
@@ -47,18 +47,19 @@ function mockImageFetch(buffer: Buffer) {
 	)
 }
 
-describe('getResponsiveImage', () => {
+describe('createResponsiveImage', () => {
 	beforeEach(async () => {
 		testRoot = await mkdtemp(join(tmpdir(), 'responsive-images-test-'))
 		cacheRoot = join(testRoot, 'cache')
 		emittedDir = join(testRoot, 'gen')
-		vi.stubEnv('RESPONSIVE_IMAGE_CACHE_ROOT', cacheRoot)
-		vi.stubEnv('RESPONSIVE_IMAGE_OUTPUT_DIR', emittedDir)
+		getResponsiveImage = createResponsiveImage({
+			cacheRoot,
+			output: { dir: emittedDir, publicPrefix },
+		})
 	})
 
 	afterEach(async () => {
 		vi.unstubAllGlobals()
-		vi.unstubAllEnvs()
 		await rm(testRoot, { force: true, recursive: true })
 	})
 
@@ -73,10 +74,7 @@ describe('getResponsiveImage', () => {
 		expect(image.alt).toBe('cat')
 		expect(image.width).toBe(40)
 		expect(image.height).toBe(30)
-		expect(image.src.startsWith(basePath)).toBe(true)
-		expect(image.src.slice(basePath.length)).toMatch(
-			/^gen\/[a-f0-9]{12}\.webp$/,
-		)
+		expect(image.src).toMatch(/^\/base\/gen\/[a-f0-9]{12}\.webp$/)
 		expect(image.srcSet.split(', ')).toHaveLength(8)
 		expect(image.placeholder).toMatch(/^data:image\/svg\+xml;base64,/)
 		expect(await readFiles(join(cacheRoot, 'originals'))).toHaveLength(1)
@@ -114,5 +112,22 @@ describe('getResponsiveImage', () => {
 
 		expect(secondImage.src).not.toBe(firstImage.src)
 		expect(await readFiles(join(cacheRoot, 'originals'))).toHaveLength(2)
+	})
+
+	it('applies custom widths and format', async () => {
+		vi.stubGlobal('fetch', mockImageFetch(await createPng('#ff00ff')))
+		const image = await createResponsiveImage({
+			cacheRoot,
+			format: 'avif',
+			output: { dir: emittedDir, publicPrefix },
+			widths: [200, 100],
+		})(remoteUrl)
+
+		const sources = image.srcSet.split(', ')
+		expect(sources).toHaveLength(2)
+		expect(sources[0]).toMatch(/^\/base\/gen\/[a-f0-9]{12}\.avif 200w$/)
+		expect(sources[1]).toMatch(/ 100w$/)
+		expect(image.src).toBe(sources[0]!.split(' ')[0])
+		expect(await readFiles(emittedDir)).toHaveLength(2)
 	})
 })

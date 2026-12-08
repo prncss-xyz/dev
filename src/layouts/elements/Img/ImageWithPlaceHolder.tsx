@@ -2,14 +2,10 @@
 import * as stylex from '@stylexjs/stylex'
 import { useEffect, useRef, useState } from 'react'
 
-import { Box, type BoxProps } from '../Box'
+import { Box, type BoxProps } from '../../Box'
 import { type ResponsiveImage } from './responsiveImage'
 
 const styles = stylex.create({
-	container: {
-		placeItems: 'center',
-		display: 'inline-grid',
-	},
 	content: {
 		gridColumnStart: '1',
 		gridRowStart: '1',
@@ -23,7 +19,6 @@ const styles = stylex.create({
 export function ImageWithPlaceHolder({
 	image: { alt, height, placeholder, src, srcSet, width },
 	imgStyle,
-	style,
 	...rest
 }: BoxProps<'span'> & {
 	image: ResponsiveImage
@@ -37,7 +32,7 @@ export function ImageWithPlaceHolder({
 		}
 	}, [])
 	return (
-		<Box as='span' {...rest} style={[styles.container, style]}>
+		<Box as='span' {...rest}>
 			<img
 				alt={alt}
 				aria-hidden='true'

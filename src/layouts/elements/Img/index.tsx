@@ -1,8 +1,20 @@
 import * as stylex from '@stylexjs/stylex'
 
-import { Box, type BoxProps } from '../Box'
-import { getResponsiveImage } from '../images/getResponsiveImage'
+import { basePath } from '@/meta'
+
+import { Box, type BoxProps } from '../../Box'
+import { createResponsiveImage } from './createResponsiveImage'
 import { ImageWithPlaceHolder } from './ImageWithPlaceHolder'
+
+const getResponsiveImage = createResponsiveImage({
+	output: {
+		dir:
+			process.env.NODE_ENV === 'development'
+				? './public/gen/'
+				: './dist/public/gen/',
+		publicPrefix: `${basePath}gen/`,
+	},
+})
 
 const styles = stylex.create({
 	container: {
