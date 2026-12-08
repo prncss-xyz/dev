@@ -4,18 +4,15 @@ import stylex from '@stylexjs/unplugin'
 import type { StorybookConfig } from '@storybook/react-vite'
 import { ViteWebfontDownload } from 'vite-plugin-webfont-dl'
 
-import { viteWebfontDownloadConfig } from '../fontConstants'
+import { viteWebfontDownloadConfig } from '../fontConstants.ts'
 import {
 	stylexLightningCssOptions,
 	stylexStorybookCssInjectionTarget,
-} from '../stylex.config'
+} from '../stylex.config.ts'
 
 const config: StorybookConfig = {
 	stories: ['../src/**/*.stories.@(ts|tsx)'],
-	addons: [
-		'@storybook/addon-essentials',
-		'@storybook/addon-interactions',
-	],
+	addons: ['@storybook/addon-docs'],
 	framework: {
 		name: '@storybook/react-vite',
 		options: {},

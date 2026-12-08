@@ -1,4 +1,4 @@
-import { buildGoogleFontsCss2Url } from './src/utils/fontConstants'
+import { buildGoogleFontsCss2Url } from './src/utils/fontConstants.ts'
 
 export const siteFontFamily = 'Nunito'
 export const siteWebfontCssUrl = buildGoogleFontsCss2Url(

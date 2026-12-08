@@ -3,6 +3,7 @@
 		"strict": true,
 		"target": "esnext",
 		"noEmit": true,
+		"allowImportingTsExtensions": true,
 		"isolatedModules": true,
 		"moduleDetection": "force",
 		"esModuleInterop": true,
