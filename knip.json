@@ -26,6 +26,7 @@
 		"@base-ui/react",
 		"@sindresorhus/slugify",
 		"react-icons",
+		"hast-util-to-jsx-runtime",
 		"rehype-react",
 		"rehype-sanitize",
 		"rehype-stringify",

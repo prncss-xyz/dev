@@ -1,10 +1,11 @@
 'use client'
 
 import * as stylex from '@stylexjs/stylex'
+import { toJsxRuntime } from 'hast-util-to-jsx-runtime'
 import { type ReactNode, useEffect, useState } from 'react'
+import { Fragment, jsx, jsxs } from 'react/jsx-runtime'
 import { createHighlighter } from 'shiki'
 
-import { Box, type BoxProps } from '../Box'
 import { shikiThemes } from '../shiki'
 
 type Highlighter = Awaited<ReturnType<typeof createHighlighter>>
@@ -26,8 +27,8 @@ const styles = stylex.create({
 	},
 })
 
-function highlightJson(highlighter: Highlighter, jsonStr: string): string {
-	return highlighter.codeToHtml(jsonStr, {
+function highlightJson(highlighter: Highlighter, jsonStr: string): ReactNode {
+	const hast = highlighter.codeToHast(jsonStr, {
 		lang: 'json',
 		themes: shikiThemes,
 		transformers: [
@@ -42,23 +43,10 @@ function highlightJson(highlighter: Highlighter, jsonStr: string): string {
 			},
 		],
 	})
+	return toJsxRuntime(hast, { Fragment, jsx, jsxs })
 }
 
-function CodeBox(
-	props:
-		| { children: ReactNode }
-		| ({ dangerouslySetInnerHTML: { __html: string } } & Omit<
-				BoxProps<'div'>,
-				'children' | 'dangerouslySetInnerHTML'
-		  >),
-) {
-	return <Box monospace fontSize={2} p={4} {...props} />
-}
-
-export function Json({
-	u,
-	...rest
-}: { u: unknown } & Omit<BoxProps<'div'>, 'children'>) {
+export function JsonPre({ u }: { u: unknown }) {
 	const jsonStr = JSON.stringify(u, null, 2)
 
 	const [highlighter, setHighlighter] = useState<Highlighter | null>(
@@ -76,14 +64,7 @@ export function Json({
 		}
 	}, [])
 
-	if (highlighter === null) {
-		return (
-			<CodeBox {...rest}>
-				cacac
-				<pre {...stylex.props(styles.loading)}>{jsonStr}</pre>
-			</CodeBox>
-		)
-	}
-	const html = highlightJson(highlighter, jsonStr)
-	return <CodeBox {...rest} dangerouslySetInnerHTML={{ __html: html }} />
+	if (highlighter === null)
+		return <pre {...stylex.props(styles.loading)}>{jsonStr}</pre>
+	return highlightJson(highlighter, jsonStr)
 }

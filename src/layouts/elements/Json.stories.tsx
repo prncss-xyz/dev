@@ -1,18 +1,18 @@
 import type { Meta, StoryObj } from '@storybook/react'
 
 import { Col } from '../Box'
-import { Json } from './json'
+import { JsonPre } from './JsonPre'
 
-const meta: Meta<typeof Json> = {
+const meta: Meta<typeof JsonPre> = {
 	title: 'Layouts/Elements/Json',
-	component: Json,
+	component: JsonPre,
 	parameters: { layout: 'padded' },
 	tags: ['autodocs'],
 }
 
 export default meta
 
-type Story = StoryObj<typeof Json>
+type Story = StoryObj<typeof JsonPre>
 
 /** A simple JSON object display. */
 export const Default: Story = {
@@ -26,7 +26,7 @@ export const Default: Story = {
 	},
 	render: (args) => (
 		<Col w='readable' align='stretch'>
-			<Json {...args} />
+			<JsonPre {...args} />
 		</Col>
 	),
 }
@@ -57,7 +57,7 @@ export const Complex: Story = {
 	},
 	render: (args) => (
 		<Col w='readable' align='stretch'>
-			<Json {...args} />
+			<JsonPre {...args} />
 		</Col>
 	),
 }
