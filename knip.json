@@ -3,9 +3,11 @@
 	"entry": [
 		"waku.config.ts!",
 		"src/waku.server.tsx!",
-		"src/pages/**/*.{ts,tsx}!"
+		"src/pages/**/*.{ts,tsx}!",
+		"src/layouts/box.config.ts!",
+		"scripts/box/cli.ts!"
 	],
-	"project": ["src/**/*.{ts,tsx}!"],
+	"project": ["src/**/*.{ts,tsx}!", "scripts/**/*.{ts,tsx}!"],
 	"ignore": [
 		"src/messages.ts",
 		"src/pages.gen.ts",
@@ -13,6 +15,7 @@
 		"src/layouts/elements/*",
 		"src/layouts/Header.tsx",
 		"src/layouts/tokens/*.stylex.ts",
+		"scripts/box/fixtures/*",
 		"src/features/darkMode/*",
 		"src/fixtures/*",
 		"src/**/*.story.{ts,tsx}",

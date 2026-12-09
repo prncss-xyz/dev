@@ -1,10 +1,8 @@
 // deno-fmt-ignore-file
-// biome-ignore format: generated types do not need formatting
+// biome-ignore-all format: generated types do not need formatting
 // prettier-ignore
 import type { PathsForPages, GetConfigResponse, SearchCodecsForPages } from 'waku/router';
 
-// prettier-ignore
-import type { getConfig as File_Root_getConfig } from './pages/_root';
 // prettier-ignore
 import type { getConfig as File_BlogSlug_getConfig } from './pages/blog/[slug]';
 // prettier-ignore
@@ -13,10 +11,11 @@ import type { getConfig as File_BlogIndex_getConfig } from './pages/blog/index';
 import type { getConfig as File_Index_getConfig } from './pages/index';
 // prettier-ignore
 import type { getConfig as File_Qr_getConfig } from './pages/qr';
+// prettier-ignore
+import type { getConfig as File_Layout_getConfig } from './pages/_layout';
 
 // prettier-ignore
 type Page =
-| ({ path: '/_root' } & GetConfigResponse<typeof File_Root_getConfig>)
 | ({ path: '/blog/[slug]' } & GetConfigResponse<typeof File_BlogSlug_getConfig>)
 | ({ path: '/blog' } & GetConfigResponse<typeof File_BlogIndex_getConfig>)
 | ({ path: '/' } & GetConfigResponse<typeof File_Index_getConfig>)
@@ -24,7 +23,7 @@ type Page =
 
 // prettier-ignore
 type Layout =
-| { path: '/' };
+| ({ path: '/' } & Awaited<ReturnType<typeof File_Layout_getConfig>>);
 
 // prettier-ignore
 declare module 'waku/router' {

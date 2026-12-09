@@ -13,6 +13,7 @@
 		"core:build": "vp run build",
 		"dev:start": "vp run start",
 		"typegen": "waku router typegen",
+		"gen:box": "node scripts/box/cli.ts src/layouts/box.config.ts",
 		"prepare": "git config --local --get core.hooksPath >/dev/null 2>&1 || vp config",
 		"dev:test:units": "vp run test:units --watch",
 		"check:test:units": "vp run test:units",
@@ -21,6 +22,7 @@
 		"check:test:e2e:report": "playwright show-report",
 		"check:tsc": "vp run tsc:changed",
 		"check:knip": "knip --production --cache",
+		"check:box": "node scripts/box/cli.ts src/layouts/box.config.ts --check",
 		"fix": "vp check --fix",
 		"dev:storybook": "storybook dev",
 		"build:storybook": "storybook build"
@@ -64,6 +66,7 @@
 		"@vitejs/plugin-react": "^6.3.1",
 		"@vitest/coverage-v8": "catalog:",
 		"knip": "^6.53.0",
+		"oxc-parser": "0.161.0",
 		"oxc-transform-react": "^0.156.0",
 		"storybook": "^11.0.3",
 		"typescript": "^7.0.2",

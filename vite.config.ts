@@ -99,6 +99,7 @@ export default defineConfig({
 						'pnpm-workspace.yaml',
 						'content/**',
 						'**/src/**/*.{js,ts,jsx,tsx}',
+						'scripts/**',
 					],
 				},
 				command: 'tsc --noEmit',
@@ -113,6 +114,7 @@ export default defineConfig({
 						'pnpm-workspace.yaml',
 						'content/**',
 						'**/src/**/*.{js,ts,jsx,tsx}',
+						'scripts/**',
 					],
 				},
 				command: 'tsc --noEmit',
@@ -146,6 +148,7 @@ export default defineConfig({
 						'pnpm-workspace.yaml',
 						'content/**',
 						'**/src/**/*.{js,ts,jsx,tsx}',
+						'scripts/**',
 					],
 				},
 				command: 'vp test',
@@ -160,6 +163,7 @@ export default defineConfig({
 				command: [
 					'vp run test:units',
 					'vp run check:knip',
+					'vp run check:box',
 					'vp run build',
 					'vp run check',
 					'vp run tsc',
@@ -171,6 +175,7 @@ export default defineConfig({
 				command: [
 					'vp run test:units:changed',
 					'vp run check:knip',
+					'vp run check:box',
 					'vp run build',
 					'vp run tsc:changed',
 					'vp run test:e2e:changed',
@@ -183,12 +188,19 @@ export default defineConfig({
 	},
 	test: {
 		coverage: {
-			exclude: ['**/src/**/*.test.{js,ts,jsx,tsx}', '**/src/test.setup.ts'],
+			exclude: [
+				'**/src/**/*.test.{js,ts,jsx,tsx}',
+				'scripts/**/*.test.{js,ts,jsx,tsx}',
+				'**/src/test.setup.ts',
+			],
 			provider: 'v8',
 			reporter: ['text', 'json'],
 		},
 		globals: true,
-		include: ['**/src/**/*.test.{js,ts,jsx,tsx}'],
+		include: [
+			'**/src/**/*.test.{js,ts,jsx,tsx}',
+			'scripts/**/*.test.{js,ts,jsx,tsx}',
+		],
 		passWithNoTests: true,
 		pool: 'forks',
 	},
