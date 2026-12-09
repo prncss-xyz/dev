@@ -1,9 +1,9 @@
+import { buildBasePath } from '@prncss-xyz/react-utils/vite'
 import { defineConfig } from 'waku/config'
 
-import { basePath } from './src/meta'
 import vite from './vite.config'
 
 export default defineConfig({
-	basePath,
+	basePath: buildBasePath(import.meta.env),
 	vite,
 })

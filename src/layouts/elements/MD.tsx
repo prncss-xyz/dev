@@ -1,4 +1,4 @@
-import { createMarkdown } from '@prncss-xyz/react-utils/markdown'
+import { createMarkdown } from '@prncss-xyz/react-utils/node'
 import * as stylex from '@stylexjs/stylex'
 import { type ComponentProps, Fragment } from 'react'
 

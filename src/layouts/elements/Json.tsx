@@ -1,7 +1,8 @@
 'use client'
 
+import { createJsonPre } from '@prncss-xyz/react-utils'
+
 import { Box, type BoxProps } from '../Box'
-import { createJsonPre } from '../MD/JsonPre'
 import { shikiThemes } from './shiki'
 
 export const JsonPre = createJsonPre(shikiThemes)

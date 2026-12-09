@@ -1,8 +1,7 @@
 import { fileURLToPath } from 'node:url'
 
 import contentCollections from '@content-collections/vite'
-import { buildBasePath } from '@prncss-xyz/react-utils'
-import injectWebfontToCss from '@prncss-xyz/react-utils/vite/inject-webfont-to-css'
+import { buildBasePath, injectWebfontToCss } from '@prncss-xyz/react-utils/vite'
 import stylex from '@stylexjs/unplugin'
 import react from '@vitejs/plugin-react'
 import { ViteWebfontDownload } from 'vite-plugin-webfont-dl'

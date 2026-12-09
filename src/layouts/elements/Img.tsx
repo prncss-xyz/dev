@@ -1,4 +1,4 @@
-import { createImage, type ImageProps } from '@prncss-xyz/react-utils/images'
+import { createImage, type ImageProps } from '@prncss-xyz/react-utils/node'
 
 import { basePath } from '@/meta'
 

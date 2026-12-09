@@ -1,4 +1,4 @@
-import { mdToText } from '@prncss-xyz/react-utils/markdown'
+import { mdToText } from '@prncss-xyz/react-utils/node'
 import { allBlogs, settings } from 'content-collections'
 import { Feed } from 'feed'
 

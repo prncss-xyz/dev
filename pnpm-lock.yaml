@@ -214,8 +214,8 @@ importers:
         specifier: ^1.9.0
         version: 1.9.0(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@prncss-xyz/react-utils':
-        specifier: ^0.5.0
-        version: 0.5.0(@voidzero-dev/vite-plus-core@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsrs@7.1.0-beta.tsrs7)(typescript@7.0.2)(yaml@2.9.1))(playwright@1.65.2)(react@19.3.1)(sharp@0.35.6(@types/node@26.6.11))(supports-color@8.1.1)
+        specifier: ^0.9.0
+        version: 0.9.0(@voidzero-dev/vite-plus-core@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsrs@7.1.0-beta.tsrs7)(typescript@7.0.2)(yaml@2.9.1))(playwright@1.65.2)(react@19.3.1)(sharp@0.35.6(@types/node@26.6.11))(supports-color@8.1.1)
       '@sindresorhus/slugify':
         specifier: ^4.0.1
         version: 4.0.1
@@ -225,9 +225,6 @@ importers:
       feed:
         specifier: ^6.0.0
         version: 6.0.0
-      hast-util-to-jsx-runtime:
-        specifier: ^2.3.7
-        version: 2.3.7(supports-color@8.1.1)
       overlayscrollbars:
         specifier: ^2.17.1
         version: 2.17.1
@@ -2141,8 +2138,8 @@ packages:
       oxlint: ^1.94.0
       tsrs: '>=7.1.0-beta.tsrs4'
 
-  '@prncss-xyz/react-utils@0.5.0':
-    resolution: {integrity: sha512-ZIjbdFM6+fPUSFvSYwhe7Jfbb+rFP5eeDQw+ge3iIrfZeYlTTBwGzYPPA4dYIRZ+AfP5Vmv5GFix2btgODHLZw==}
+  '@prncss-xyz/react-utils@0.9.0':
+    resolution: {integrity: sha512-BAmvmP7ryJHXsHgYFi5J1WQWVL1eP/SeNZYgMIwT3ae32nkYf2bPAxhYYKwqrGRBCrcN4IpWAomoyjIUUicomg==}
     peerDependencies:
       playwright: '1'
       react: ^19.2.8
@@ -6007,8 +6004,9 @@ snapshots:
       oxlint: 1.96.0(vite-plus@1.9.0(@types/node@26.6.11)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.65.2)(terser@5.51.4)(typescript@7.0.2)(yaml@2.9.1))
       tsrs: 7.1.0-beta.tsrs7
 
-  '@prncss-xyz/react-utils@0.5.0(@voidzero-dev/vite-plus-core@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsrs@7.1.0-beta.tsrs7)(typescript@7.0.2)(yaml@2.9.1))(playwright@1.65.2)(react@19.3.1)(sharp@0.35.6(@types/node@26.6.11))(supports-color@8.1.1)':
+  '@prncss-xyz/react-utils@0.9.0(@voidzero-dev/vite-plus-core@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsrs@7.1.0-beta.tsrs7)(typescript@7.0.2)(yaml@2.9.1))(playwright@1.65.2)(react@19.3.1)(sharp@0.35.6(@types/node@26.6.11))(supports-color@8.1.1)':
     dependencies:
+      hast-util-to-jsx-runtime: 2.3.7(supports-color@8.1.1)
       hast-util-to-string: 3.0.1
       react: 19.3.1
       rehype-mermaid: 3.0.0(playwright@1.65.2)

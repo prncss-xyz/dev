@@ -25,7 +25,6 @@
 		"@base-ui/react",
 		"@sindresorhus/slugify",
 		"react-icons",
-		"hast-util-to-jsx-runtime",
 		"sharp",
 		"shiki",
 		"rehype-mermaid",
