@@ -50,11 +50,6 @@ const flexVariants = stylex.create({
 	},
 })
 
-const wrapVariants = stylex.create({
-	wrap: { flexWrap: 'wrap' },
-	nowrap: { flexWrap: 'nowrap' },
-})
-
 const justifyVariants = stylex.create({
 	around: {
 		justifyContent: 'space-around',
@@ -237,10 +232,11 @@ const fontWeightVariants = stylex.create({
 	bold: { fontWeight: fontWeights.bold },
 })
 
-const fontVariants = stylex.create({
+const flagVariants = stylex.create({
 	italic: { fontStyle: 'italic' },
 	underline: { textDecoration: 'underline' },
 	monospace: { fontFamily: 'monospace' },
+	wrap: { flexWrap: 'wrap' },
 })
 
 const gapVariants = stylex.create({
@@ -392,7 +388,7 @@ export function Box<E extends React.ElementType = typeof defaultElement>({
 	const { ...elementProps } = rest as typeof rest
 	const styleProps = stylex.props([
 		flex && flexVariants[flex],
-		wrap != null && wrapVariants[wrap ? 'wrap' : 'nowrap'],
+		wrap && flagVariants.wrap,
 		h && heightVariants[h],
 		maxH && maxHeightVariants[maxH],
 		maxW && maxWidthVariants[maxW],
@@ -407,9 +403,9 @@ export function Box<E extends React.ElementType = typeof defaultElement>({
 		fontFamily && fontFamilyVariants[fontFamily],
 		fontSize && fontSizeVariants[fontSize],
 		fontWeight && fontWeightVariants[fontWeight],
-		italic && fontVariants.italic,
-		underline && fontVariants.underline,
-		monospace && fontVariants.monospace,
+		italic && flagVariants.italic,
+		underline && flagVariants.underline,
+		monospace && flagVariants.monospace,
 		px && pxVariants[px],
 		py && pyVariants[py],
 		gap && gapVariants[gap],
