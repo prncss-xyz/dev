@@ -1,4 +1,4 @@
-import { defineBoxConfig } from '../../scripts/box/config.ts'
+import { defineBoxConfig } from '@prncss-xyz/config/box'
 
 const sizes = { file: './tokens/sizes.stylex.ts', export: 'sizes' } as const
 const spaces = { file: './tokens/spaces.stylex.ts', export: 'spaces' } as const
