@@ -70,7 +70,7 @@ const config: StorybookConfig = {
 				cssInjectionTarget: stylexStorybookCssInjectionTarget,
 				lightningcssOptions: stylexLightningCssOptions,
 				runtimeInjection: false,
-				useCSSLayers: true,
+				useCSSLayers: { before: ['reset'] },
 			}),
 			// injectAsStyleTag:false so the plugin emits webfonts.css as a real
 			// asset under assets/ and links it from the preview iframe — the

@@ -45,7 +45,7 @@ export default defineConfig({
 					lightningcssOptions: stylexLightningCssOptions,
 					cssInjectionTarget: stylexRootCssInjectionTarget,
 					runtimeInjection: false,
-					useCSSLayers: true,
+					useCSSLayers: { before: ['reset'] },
 				}),
 		react({ compiler: true }),
 		contentCollections({
