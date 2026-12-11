@@ -15,4 +15,11 @@ const getCtx = createMessageCtx({
 export const globalMessages = createMessages(getCtx, {
 	backToBlog: 'Back to blog',
 	comingSoon: 'Coming soon.',
+	rssFeed: 'RSS feed',
+	qrTitle: (_ctx, title: string) => `QR CODE - ${title}`,
+	styling: 'Styling',
+	palette: 'Palette',
+	originalPalette: 'Original',
+	classicPalette: (_ctx, number: number) => `Classic #${number}`,
+	hueIntensity: 'Hue intensity',
 })

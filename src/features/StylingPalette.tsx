@@ -9,6 +9,7 @@ import { borderRadii } from '@/layouts/tokens/borderRadii.stylex'
 import { breakpoints } from '@/layouts/tokens/breakpoints.stylex'
 import { colors } from '@/layouts/tokens/colors.stylex'
 import { spaces } from '@/layouts/tokens/spaces.stylex'
+import { globalMessages } from '@/messages'
 import { tint } from '@/utils/tint'
 
 const styles = stylex.create({
@@ -97,24 +98,28 @@ const styles = stylex.create({
 })
 
 const palettes = [
-	{ name: 'Original', colors: ['#303030', '#686868', '#484848'], style: null },
 	{
-		name: 'Classic #148',
+		name: globalMessages.originalPalette,
+		colors: ['#303030', '#686868', '#484848'],
+		style: null,
+	},
+	{
+		name: globalMessages.classicPalette(148),
 		colors: ['#d6b43e', '#fcb315', '#0093a5'],
 		style: styles.classic148,
 	},
 	{
-		name: 'Classic #167',
+		name: globalMessages.classicPalette(167),
 		colors: ['#c2ae93', '#a7d4e4', '#064f6e'],
 		style: styles.classic167,
 	},
 	{
-		name: 'Classic #188',
+		name: globalMessages.classicPalette(188),
 		colors: ['#788860', '#97acc8', '#96d1aa'],
 		style: styles.classic188,
 	},
 	{
-		name: 'Classic #208',
+		name: globalMessages.classicPalette(208),
 		colors: ['#f5ecc2', '#099197', '#007190'],
 		style: styles.classic208,
 	},
@@ -172,8 +177,8 @@ export function StylingPalette({
 						<button
 							type='button'
 							popoverTarget='styling-palette'
-							aria-label='Styling'
-							title='Styling'
+							aria-label={globalMessages.styling}
+							title={globalMessages.styling}
 							{...stylex.props(styles.trigger)}
 						>
 							<FaPalette aria-hidden />
@@ -185,7 +190,9 @@ export function StylingPalette({
 						>
 							<Col gap={3}>
 								<fieldset {...stylex.props(styles.fieldset)}>
-									<legend {...stylex.props(styles.legend)}>Palette</legend>
+									<legend {...stylex.props(styles.legend)}>
+										{globalMessages.palette}
+									</legend>
 									<Col gap={3}>
 										{palettes.map((palette) => (
 											<button
@@ -212,7 +219,9 @@ export function StylingPalette({
 								</fieldset>
 								<Col gap={3}>
 									<Row justify='between'>
-										<label htmlFor={intensityId}>Hue intensity</label>
+										<label htmlFor={intensityId}>
+											{globalMessages.hueIntensity}
+										</label>
 										<output htmlFor={intensityId}>{level}</output>
 									</Row>
 									<input

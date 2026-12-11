@@ -3,6 +3,7 @@ import { FaBluesky, FaGithub, FaLinkedin, FaRss } from 'react-icons/fa6'
 import { IconLink } from '@/components/IconLink'
 import { Row } from '@/layouts/Box'
 import { links } from '@/links'
+import { globalMessages } from '@/messages'
 import { basePath } from '@/meta'
 
 const mediaIcons = {
@@ -24,7 +25,7 @@ export function LinkIcons() {
 			))}
 			<IconLink
 				href={basePath + 'rss.xml'}
-				title='RSS feed'
+				title={globalMessages.rssFeed}
 				Icon={FaRss}
 				type='application/rss+xml'
 			/>

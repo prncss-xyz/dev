@@ -20,6 +20,12 @@ Do not define raw flex/grid containers manually if the layout components in `src
 - `<Row>`: Horizontal flexbox layout
 - `<Box>`: Standard styled div block
 
+### Text
+
+All natural-language text the site renders, including `aria-label`, `title`, `alt` and document titles, comes from content-collections (`content/`) or from messages built with `createMessages` (`src/messages.ts`). Never write such text as a literal in components. Interpolated messages are functions: `(_ctx, value: T) => string`.
+
+Proper names that are never translated, such as service or brand names, are data rather than natural language: keep them in a data module next to the values they label, not in messages.
+
 ## React
 
 We use React compiler. **NEVER** use `useMemo` or `useCallback`.
