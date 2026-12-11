@@ -6,6 +6,7 @@ import type { ReactNode } from 'react'
 import { NavigationProvider, NavLink } from '@/components/NavLink'
 import { PageContents } from '@/components/PageContents'
 import { PageMeta } from '@/components/PageMeta'
+import { BackgroundPalette } from '@/features/BackgroundPalette'
 import { LinkIcons } from '@/features/LinkIcons'
 import { Box, Col, Row } from '@/layouts/Box'
 import { DocumentScrollbars } from '@/layouts/DocumentScrollbars'
@@ -70,16 +71,6 @@ const styles = stylex.create({
 		borderBottomStyle: 'solid',
 		borderBottomWidth: borderWidth.thin,
 	},
-	contentPanel: {
-		paddingTop: {
-			default: spaces[7],
-			[breakpoints.md]: spaces[8],
-		},
-		backgroundColor: '#303030',
-		backgroundImage: `url("${stylex.env.basePath}images/hex-pattern.svg")`,
-		backgroundPosition: '0 -44.500383px',
-		backgroundRepeat: 'repeat',
-	},
 })
 
 export default async function RootLayout({
@@ -138,15 +129,7 @@ export default async function RootLayout({
 						</Row>
 					</Col>
 				</Header>
-				<Col
-					style={styles.contentPanel}
-					w='full'
-					grow={1}
-					pb={6}
-					gap={7}
-					align='center'
-					justify='start'
-				>
+				<BackgroundPalette>
 					<Col
 						bg='background'
 						style={styles.panel}
@@ -169,7 +152,7 @@ export default async function RootLayout({
 					>
 						<LinkIcons />
 					</Row>
-				</Col>
+				</BackgroundPalette>
 			</Col>
 		</NavigationProvider>
 	)
