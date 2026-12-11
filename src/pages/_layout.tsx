@@ -6,8 +6,8 @@ import type { ReactNode } from 'react'
 import { NavigationProvider, NavLink } from '@/components/NavLink'
 import { PageContents } from '@/components/PageContents'
 import { PageMeta } from '@/components/PageMeta'
-import { BackgroundPalette } from '@/features/BackgroundPalette'
 import { LinkIcons } from '@/features/LinkIcons'
+import { StylingPalette } from '@/features/StylingPalette'
 import { Box, Col, Row } from '@/layouts/Box'
 import { DocumentScrollbars } from '@/layouts/DocumentScrollbars'
 import { Header } from '@/layouts/Header'
@@ -21,12 +21,6 @@ import { basePath } from '@/meta'
 const { title, description } = settings
 
 const styles = stylex.create({
-	root: {
-		paddingTop: {
-			default: spaces[4],
-			[breakpoints.md]: spaces[7],
-		},
-	},
 	header: {
 		width: sizes.full,
 		zIndex: 10,
@@ -66,6 +60,9 @@ const styles = stylex.create({
 			[breakpoints.md]: borderRadii[1],
 		},
 	},
+	main: {
+		overflow: 'clip',
+	},
 	footer: {
 		borderBottomColor: colors.black,
 		borderBottomStyle: 'solid',
@@ -80,13 +77,7 @@ export default async function RootLayout({
 }) {
 	return (
 		<NavigationProvider>
-			<Col
-				style={styles.root}
-				fontFamily='base'
-				minH='full'
-				align='center'
-				justify='between'
-			>
+			<Col fontFamily='base' minH='full' align='center' justify='between'>
 				<PageMeta title={title} description={description} />
 				<link
 					rel='icon'
@@ -95,44 +86,47 @@ export default async function RootLayout({
 				/>
 				<DevStyleXInject />
 				<DocumentScrollbars />
-				<Header style={styles.header}>
-					<Col w='full' align='center'>
-						<Row
-							style={styles.headerContents}
-							pb={4}
-							gap={5}
-							maxW='full'
-							w='readable'
-							wrap
-							align='center'
-							justify='between'
-						>
-							<Box as={NavLink} to='/' fontSize={5}>
-								{title}
-							</Box>
-							<Row gap={5} wrap>
-								{allPages.map(({ slug, title }) => {
-									const to = '/' + (slug === 'about' ? '' : slug)
-									return (
-										<Box
-											as={NavLink}
-											key={to}
-											to={to}
-											style={styles.navLink}
-											fontSize={4}
-										>
-											{title}
-										</Box>
-									)
-								})}
-							</Row>
-						</Row>
-					</Col>
-				</Header>
-				<BackgroundPalette>
+				<StylingPalette
+					header={
+						<Header style={styles.header}>
+							<Col w='full' align='center'>
+								<Row
+									style={styles.headerContents}
+									pb={4}
+									gap={5}
+									maxW='full'
+									w='readable'
+									wrap
+									align='center'
+									justify='between'
+								>
+									<Box as={NavLink} to='/' fontSize={5}>
+										{title}
+									</Box>
+									<Row gap={5} wrap>
+										{allPages.map(({ slug, title }) => {
+											const to = '/' + (slug === 'about' ? '' : slug)
+											return (
+												<Box
+													as={NavLink}
+													key={to}
+													to={to}
+													style={styles.navLink}
+													fontSize={4}
+												>
+													{title}
+												</Box>
+											)
+										})}
+									</Row>
+								</Row>
+							</Col>
+						</Header>
+					}
+				>
 					<Col
 						bg='background'
-						style={styles.panel}
+						style={[styles.panel, styles.main]}
 						maxW='full'
 						w='readable'
 						as='main'
@@ -152,7 +146,7 @@ export default async function RootLayout({
 					>
 						<LinkIcons />
 					</Row>
-				</BackgroundPalette>
+				</StylingPalette>
 			</Col>
 		</NavigationProvider>
 	)

@@ -10,6 +10,7 @@ import { buildBasePath } from '@prncss-xyz/react-utils/vite'
 // ships to GitHub Pages.
 const host = 'http://localhost:8080'
 const root = host + buildBasePath(process.env)
+const devRoot = 'http://localhost:6007' + buildBasePath(process.env)
 const chromiumPath = (() => {
 	try {
 		return execSync('which chromium', { encoding: 'utf8' }).trim()
@@ -17,6 +18,14 @@ const chromiumPath = (() => {
 		return undefined
 	}
 })()
+
+const browser = {
+	...devices['Desktop Chrome'],
+	// Use a system browser when available; otherwise fall back to Playwright's bundled one.
+	...(chromiumPath && {
+		launchOptions: { executablePath: chromiumPath },
+	}),
+}
 
 export default defineConfig({
 	testDir: './spec',
@@ -38,22 +47,30 @@ export default defineConfig({
 		headless: true,
 		trace: 'on-first-retry',
 	},
-	webServer: {
-		command: './node_modules/.bin/waku start',
-		url: root,
-		timeout: 120 * 1000,
-		reuseExistingServer: !process.env.CI,
-	},
+	webServer: [
+		{
+			command: './node_modules/.bin/waku start',
+			url: root,
+			timeout: 120 * 1000,
+			reuseExistingServer: !process.env.CI,
+		},
+		{
+			command: './node_modules/.bin/waku dev --port 6007',
+			url: devRoot,
+			timeout: 120 * 1000,
+			reuseExistingServer: !process.env.CI,
+		},
+	],
 	projects: [
 		{
 			name: 'chromium',
-			use: {
-				...devices['Desktop Chrome'],
-				// Use a system browser when available; otherwise fall back to Playwright's bundled one.
-				...(chromiumPath && {
-					launchOptions: { executablePath: chromiumPath },
-				}),
-			},
+			testIgnore: '**/*.dev.spec.tsx',
+			use: browser,
+		},
+		{
+			name: 'chromium-dev',
+			testMatch: '**/*.dev.spec.tsx',
+			use: { ...browser, baseURL: devRoot },
 		},
 	],
 })
