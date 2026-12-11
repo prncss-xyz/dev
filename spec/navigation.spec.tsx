@@ -51,6 +51,9 @@ test('navigation highlights the destination before its page loads', async ({
 	try {
 		await expect(blog).toHaveAttribute('aria-current', 'page')
 		await expect(
+			page.getByRole('link', { name: 'about', exact: true }),
+		).toHaveAttribute('aria-current', 'page')
+		await expect(
 			page.getByRole('heading', { name: 'About Me', exact: true }),
 		).toBeVisible()
 	} finally {
@@ -109,4 +112,34 @@ test('navigation highlights the destination before its page loads', async ({
 		page.getByRole('heading', { name: 'Blog', exact: true }),
 	).not.toBeVisible()
 	await expect(content).toHaveCSS('mix-blend-mode', 'normal')
+})
+
+test('navigation highlights every link to the destination before its page loads', async ({
+	page,
+}) => {
+	const root = buildBasePath(process.env)
+	await page.goto(root + 'blog')
+	await page.waitForLoadState('networkidle')
+	let release: () => void = noop
+	const responseGate = new Promise<void>((resolve) => {
+		release = resolve
+	})
+	await page.route('**/RSC/**', async (route) => {
+		await responseGate
+		await route.continue()
+	})
+	const about = page.getByRole('link', { name: 'about', exact: true })
+	await expect(about).not.toHaveAttribute('aria-current')
+	await page
+		.getByRole('link', { name: 'Juliette Lamarche', exact: true })
+		.click()
+	try {
+		await expect(about).toHaveAttribute('aria-current', 'page')
+		await expect(
+			page.getByRole('heading', { name: 'Blog', exact: true }),
+		).toBeVisible()
+	} finally {
+		release()
+	}
+	await expect(page).toHaveURL(new RegExp(`${root}$`))
 })

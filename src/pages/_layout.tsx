@@ -3,7 +3,7 @@ import * as stylex from '@stylexjs/stylex'
 import { allPages, settings } from 'content-collections'
 import type { ReactNode } from 'react'
 
-import { NavLink } from '@/components/NavLink'
+import { NavigationProvider, NavLink } from '@/components/NavLink'
 import { PageContents } from '@/components/PageContents'
 import { PageMeta } from '@/components/PageMeta'
 import { LinkIcons } from '@/features/LinkIcons'
@@ -88,88 +88,90 @@ export default async function RootLayout({
 	children: ReactNode
 }) {
 	return (
-		<Col
-			style={styles.root}
-			fontFamily='base'
-			minH='full'
-			align='center'
-			justify='between'
-		>
-			<PageMeta title={title} description={description} />
-			<link
-				rel='icon'
-				type='image/svg+xml'
-				href={basePath + 'images/favicon.svg'}
-			/>
-			<DevStyleXInject />
-			<DocumentScrollbars />
-			<Header style={styles.header}>
-				<Col w='full' align='center'>
-					<Row
-						style={styles.headerContents}
-						pb={4}
-						gap={5}
+		<NavigationProvider>
+			<Col
+				style={styles.root}
+				fontFamily='base'
+				minH='full'
+				align='center'
+				justify='between'
+			>
+				<PageMeta title={title} description={description} />
+				<link
+					rel='icon'
+					type='image/svg+xml'
+					href={basePath + 'images/favicon.svg'}
+				/>
+				<DevStyleXInject />
+				<DocumentScrollbars />
+				<Header style={styles.header}>
+					<Col w='full' align='center'>
+						<Row
+							style={styles.headerContents}
+							pb={4}
+							gap={5}
+							maxW='full'
+							w='readable'
+							wrap
+							align='center'
+							justify='between'
+						>
+							<Box as={NavLink} to='/' fontSize={5}>
+								{title}
+							</Box>
+							<Row gap={5} wrap>
+								{allPages.map(({ slug, title }) => {
+									const to = '/' + (slug === 'about' ? '' : slug)
+									return (
+										<Box
+											as={NavLink}
+											key={to}
+											to={to}
+											style={styles.navLink}
+											fontSize={4}
+										>
+											{title}
+										</Box>
+									)
+								})}
+							</Row>
+						</Row>
+					</Col>
+				</Header>
+				<Col
+					style={styles.contentPanel}
+					w='full'
+					grow={1}
+					pb={6}
+					gap={7}
+					align='center'
+					justify='start'
+				>
+					<Col
+						bg='background'
+						style={styles.panel}
 						maxW='full'
 						w='readable'
-						wrap
-						align='center'
-						justify='between'
+						as='main'
 					>
-						<Box as={NavLink} to='/' fontSize={5}>
-							{title}
-						</Box>
-						<Row gap={5} wrap>
-							{allPages.map(({ slug, title }) => {
-								const to = '/' + (slug === 'about' ? '' : slug)
-								return (
-									<Box
-										as={NavLink}
-										key={to}
-										to={to}
-										style={styles.navLink}
-										fontSize={4}
-									>
-										{title}
-									</Box>
-								)
-							})}
-						</Row>
+						<PageContents>{children}</PageContents>
+					</Col>
+					<Row
+						maxW='full'
+						w='readable'
+						style={[styles.panel, styles.footer]}
+						justify='center'
+						py={4}
+						color='accent'
+						bg='background'
+						gap={4}
+						as='footer'
+					>
+						<LinkIcons />
 					</Row>
 				</Col>
-			</Header>
-			<Col
-				style={styles.contentPanel}
-				w='full'
-				grow={1}
-				pb={6}
-				gap={7}
-				align='center'
-				justify='start'
-			>
-				<Col
-					bg='background'
-					style={styles.panel}
-					maxW='full'
-					w='readable'
-					as='main'
-				>
-					<PageContents>{children}</PageContents>
-				</Col>
-				<Row
-					maxW='full'
-					w='readable'
-					style={[styles.panel, styles.footer]}
-					justify='center'
-					py={4}
-					color='accent'
-					bg='background'
-					gap={4}
-					as='footer'
-				>
-					<LinkIcons />
-				</Row>
 			</Col>
-		</Col>
+		</NavigationProvider>
 	)
 }
 

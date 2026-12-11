@@ -1,7 +1,48 @@
 'use client'
-import { type ComponentProps, useOptimistic, useTransition } from 'react'
+import { isoAssert } from '@prncss-xyz/react-utils'
+import {
+	type ComponentProps,
+	createContext,
+	type ReactNode,
+	use,
+	useOptimistic,
+	useTransition,
+} from 'react'
 import { Link, useRouter } from 'waku'
 
+type Navigation = {
+	path: string
+	next: string | undefined
+	navigate: (to: string, scroll: boolean | undefined) => void
+}
+
+const NavigationContext = createContext<Navigation | null>(null)
+
+/**
+ * Shares the committed path and the pending destination between every `NavLink`,
+ * so a navigation started from any link highlights the destination everywhere.
+ */
+export function NavigationProvider({ children }: { children: ReactNode }) {
+	const { path, push } = useRouter()
+	const [next, setNext] = useOptimistic<string | undefined>(undefined)
+	const [, startTransition] = useTransition()
+	function navigate(to: string, scroll: boolean | undefined) {
+		startTransition(async () => {
+			setNext(to)
+			await push(to as any, { scroll })
+		})
+	}
+	return (
+		<NavigationContext value={{ path, next, navigate }}>
+			{children}
+		</NavigationContext>
+	)
+}
+
+/**
+ * While a page loads, both the link to the current page and the link to the
+ * destination are marked `aria-current`; the current one clears on commit.
+ */
 export function NavLink({
 	to,
 	children,
@@ -9,13 +50,13 @@ export function NavLink({
 	scroll,
 	...rest
 }: Omit<ComponentProps<typeof Link>, 'to'> & { to: string }) {
-	const { path, push } = useRouter()
-	const [selectedPath, selectPath] = useOptimistic(path)
-	const [, startTransition] = useTransition()
+	const navigation = use(NavigationContext)
+	isoAssert(navigation, 'NavLink must be rendered inside NavigationProvider')
+	const { path, next, navigate } = navigation
 	return (
 		<Link
 			{...rest}
-			aria-current={selectedPath === to ? 'page' : undefined}
+			aria-current={path === to || next === to ? 'page' : undefined}
 			to={to as any}
 			onClick={(event) => {
 				onClick?.(event)
@@ -42,10 +83,7 @@ export function NavLink({
 							: 'smooth',
 					})
 				}
-				startTransition(async () => {
-					selectPath(to)
-					await push(to as any, { scroll: smoothScroll ? false : scroll })
-				})
+				navigate(to, smoothScroll ? false : scroll)
 			}}
 		>
 			{children}
