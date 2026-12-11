@@ -13,5 +13,6 @@ const getCtx = createMessageCtx({
 })
 
 export const globalMessages = createMessages(getCtx, {
+	backToBlog: 'Back to blog',
 	comingSoon: 'Coming soon.',
 })

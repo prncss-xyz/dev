@@ -143,3 +143,13 @@ test('navigation highlights every link to the destination before its page loads'
 	}
 	await expect(page).toHaveURL(new RegExp(`${root}$`))
 })
+
+test('blog post links back to the blog index', async ({ page }) => {
+	const root = buildBasePath(process.env)
+	await page.goto(root + 'blog/hello-world')
+	await page.getByRole('link', { name: 'Back to blog', exact: true }).click()
+	await expect(page).toHaveURL(new RegExp(`${root}blog$`))
+	await expect(
+		page.getByRole('heading', { name: 'Blog', exact: true }),
+	).toBeVisible()
+})
