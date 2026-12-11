@@ -7,11 +7,9 @@ test('switches the background pattern between palettes', async ({ page }) => {
 	const trigger = page.getByRole('button', { name: 'Styling' })
 	await trigger.click()
 	const original = page
-		.getByRole('group', { name: 'Palette' })
-		.getByRole('button', { name: 'Original' })
-	await expect(
-		page.getByRole('button', { name: 'Classic #208' }),
-	).toHaveAttribute('aria-pressed', 'true')
+		.getByRole('radiogroup', { name: 'Palette' })
+		.getByRole('radio', { name: 'Original' })
+	await expect(page.getByRole('radio', { name: 'Classic #208' })).toBeChecked()
 	await expect(page.locator('output')).toHaveText('8')
 	const main = page.locator('main')
 	const panel = main.locator('..')
@@ -23,9 +21,9 @@ test('switches the background pattern between palettes', async ({ page }) => {
 		[188, 'rgb(211, 240, 220)', 'rgb(26, 35, 12)'],
 		[208, 'rgb(204, 238, 252)', 'rgb(36, 31, 7)'],
 	] as const) {
-		const option = page.getByRole('button', { name: `Classic #${number}` })
+		const option = page.getByRole('radio', { name: `Classic #${number}` })
 		await option.click()
-		await expect(option).toHaveAttribute('aria-pressed', 'true')
+		await expect(option).toBeChecked()
 		await expect(option).toHaveCSS('outline-style', 'solid')
 		await expect(panel).toHaveCSS(
 			'background-image',

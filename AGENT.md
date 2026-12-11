@@ -8,10 +8,6 @@
 
 ## Coding Standards & Guidelines
 
-### CSS & Styling
-
-see `/docs/stylex-authoring.md`
-
 ### Layout Components
 
 Do not define raw flex/grid containers manually if the layout components in `src/layouts/Box.tsx` suffice:
@@ -20,11 +16,21 @@ Do not define raw flex/grid containers manually if the layout components in `src
 - `<Row>`: Horizontal flexbox layout
 - `<Box>`: Standard styled div block
 
+### Interactive Components
+
+Build interaction (popovers, menus, dialogs, single or multiple choice, tabs, etc.) from Base UI (`@base-ui/react`), whose docs ship in `node_modules/@base-ui/react/docs/`. Keep a native element when it fully handles the interaction and the Base UI part would only add styling work, as with `<input type='range'>`.
+
+Style parts by spreading `stylex.props(...)` on them. A part's `render` prop takes a plain element (`<div />`, `<RadioGroup />`); nest `<Row>`/`<Col>` inside instead, because `Box` overrides the `className` Base UI injects.
+
 ### Text
 
 All natural-language text the site renders, including `aria-label`, `title`, `alt` and document titles, comes from content-collections (`content/`) or from messages built with `createMessages` (`src/messages.ts`). Never write such text as a literal in components. Interpolated messages are functions: `(_ctx, value: T) => string`.
 
 Proper names that are never translated, such as service or brand names, are data rather than natural language: keep them in a data module next to the values they label, not in messages.
+
+### Development-only Code
+
+Put dev-only UI in a `*.dev.tsx` module and load it with `lazy(() => import(...))` behind `import.meta.env.DEV`. Production builds stub `*.dev.tsx` modules (see `stubDevModules` in `vite.config.ts`), which keeps their StyleX rules out of the stylesheet; an `import.meta.env.DEV` branch alone still ships them.
 
 ## React
 

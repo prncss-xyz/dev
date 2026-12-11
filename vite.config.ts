@@ -11,9 +11,23 @@ import { viteWebfontDownloadConfig } from './fontConstants'
 import fmt from './oxfmt.config'
 import lint from './oxlint.config'
 import {
+	stylexInjectOnlyIntoTarget,
 	stylexLightningCssOptions,
 	stylexRootCssInjectionTarget,
 } from './stylex.config'
+
+/**
+ * Stubs `*.dev.tsx` modules out of production builds. Rolldown still loads modules
+ * imported from dead `import.meta.env.DEV` branches, and StyleX would then ship their CSS.
+ */
+const stubDevModules = {
+	name: 'stub-dev-modules',
+	apply: 'build',
+	enforce: 'pre',
+	load(id: string) {
+		if (/\.dev\.tsx?$/.test(id)) return 'export {}'
+	},
+} as const
 
 export default defineConfig({
 	build: {
@@ -30,23 +44,27 @@ export default defineConfig({
 	fmt,
 	lint,
 	plugins: [
+		stubDevModules,
 		// the StyleX Vite plugin (@stylexjs/unplugin), keeps file watchers and cause the Vite dev server to keep alive when tests have completed
 		process.env.VITEST
 			? null
-			: stylex.vite({
-					env: {
-						basePath: buildBasePath(process.env),
-					},
-					aliases: {
-						'@/*': [fileURLToPath(new URL('./src/*', import.meta.url))],
-					},
-					devMode: 'css-only',
-					devPersistToDisk: true,
-					lightningcssOptions: stylexLightningCssOptions,
-					cssInjectionTarget: stylexRootCssInjectionTarget,
-					runtimeInjection: false,
-					useCSSLayers: { before: ['reset'] },
-				}),
+			: stylexInjectOnlyIntoTarget(
+					stylex.vite({
+						env: {
+							basePath: buildBasePath(process.env),
+						},
+						aliases: {
+							'@/*': [fileURLToPath(new URL('./src/*', import.meta.url))],
+						},
+						devMode: 'css-only',
+						devPersistToDisk: true,
+						lightningcssOptions: stylexLightningCssOptions,
+						cssInjectionTarget: stylexRootCssInjectionTarget,
+						runtimeInjection: false,
+						useCSSLayers: { before: ['reset'] },
+					}),
+					stylexRootCssInjectionTarget,
+				),
 		react({ compiler: true }),
 		contentCollections({
 			isEnabled: () => !process.env.VITEST,

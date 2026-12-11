@@ -1,11 +1,9 @@
 'use client'
 
 import * as stylex from '@stylexjs/stylex'
-import { useId, useState, type ReactNode } from 'react'
-import { FaPalette } from 'react-icons/fa6'
+import { lazy, Suspense, useRef, useState, type ReactNode } from 'react'
 
-import { Col, Row } from '@/layouts/Box'
-import { borderRadii } from '@/layouts/tokens/borderRadii.stylex'
+import { Col } from '@/layouts/Box'
 import { breakpoints } from '@/layouts/tokens/breakpoints.stylex'
 import { colors } from '@/layouts/tokens/colors.stylex'
 import { spaces } from '@/layouts/tokens/spaces.stylex'
@@ -39,61 +37,8 @@ const styles = stylex.create({
 	classic208: {
 		backgroundImage: `url("${stylex.env.basePath}images/hex-pattern-208.svg")`,
 	},
-	trigger: {
-		position: 'fixed',
-		bottom: spaces[5],
-		right: spaces[5],
-		zIndex: 20,
-		borderRadius: borderRadii[1],
-		backgroundColor: colors.background,
-		color: colors.text,
-		padding: spaces[4],
-		cursor: 'pointer',
-	},
-	popover: {
-		position: 'fixed',
-		inset: 'auto',
-		bottom: '60px',
-		right: spaces[5],
-		margin: 0,
-		borderRadius: borderRadii[1],
-		backgroundColor: colors.background,
-		color: colors.text,
-		padding: spaces[5],
-	},
-	fieldset: {
-		borderStyle: 'none',
-		padding: 0,
-		minWidth: 0,
-	},
-	legend: {
-		padding: 0,
-		paddingBottom: spaces[3],
-	},
-	option: {
-		backgroundColor: {
-			default: 'transparent',
-			':hover': colors.accentBg,
-		},
-		color: colors.text,
-		outlineColor: colors.text,
-		outlineStyle: {
-			default: null,
-			':is([aria-pressed="true"])': 'solid',
-		},
-		outlineWidth: '2px',
-		borderRadius: borderRadii[1],
-		padding: spaces[4],
-		cursor: 'pointer',
-		textAlign: 'left',
-	},
 	tint: (background: string) => ({
 		[colors.background]: background,
-	}),
-	swatch: (color: string) => ({
-		backgroundColor: color,
-		width: '20px',
-		height: '20px',
 	}),
 })
 
@@ -125,6 +70,16 @@ const palettes = [
 	},
 ] as const
 
+export type Palette = (typeof palettes)[number]
+
+const StylingPaletteControls = import.meta.env.DEV
+	? lazy(() =>
+			import('./StylingPaletteControls.dev').then((module) => ({
+				default: module.StylingPaletteControls,
+			})),
+		)
+	: null
+
 const lightLightness = 0.9288
 const darkLightness = 0.1596
 const darkLightnessPerLevel = 0.01
@@ -145,13 +100,12 @@ export function StylingPalette({
 	header: ReactNode
 	children: ReactNode
 }) {
-	const [selected, setSelected] = useState<(typeof palettes)[number]>(
-		palettes[4],
-	)
+	const [selected, setSelected] = useState<Palette>(palettes[4])
 	const [level, setLevel] = useState(8)
-	const intensityId = useId()
+	const frameRef = useRef<HTMLDivElement>(null)
 	return (
 		<Col
+			ref={frameRef}
 			style={[
 				styles.frame,
 				selected.style &&
@@ -172,74 +126,17 @@ export function StylingPalette({
 				justify='start'
 			>
 				{children}
-				{import.meta.env.DEV && (
-					<>
-						<button
-							type='button'
-							popoverTarget='styling-palette'
-							aria-label={globalMessages.styling}
-							title={globalMessages.styling}
-							{...stylex.props(styles.trigger)}
-						>
-							<FaPalette aria-hidden />
-						</button>
-						<div
-							id='styling-palette'
-							popover='auto'
-							{...stylex.props(styles.popover)}
-						>
-							<Col gap={3}>
-								<fieldset {...stylex.props(styles.fieldset)}>
-									<legend {...stylex.props(styles.legend)}>
-										{globalMessages.palette}
-									</legend>
-									<Col gap={3}>
-										{palettes.map((palette) => (
-											<button
-												key={palette.name}
-												type='button'
-												aria-pressed={selected === palette}
-												onClick={() => setSelected(palette)}
-												{...stylex.props(styles.option)}
-											>
-												<Row gap={4} align='center'>
-													<Row aria-hidden='true'>
-														{palette.colors.map((color) => (
-															<span
-																key={color}
-																{...stylex.props(styles.swatch(color))}
-															/>
-														))}
-													</Row>
-													{palette.name}
-												</Row>
-											</button>
-										))}
-									</Col>
-								</fieldset>
-								<Col gap={3}>
-									<Row justify='between'>
-										<label htmlFor={intensityId}>
-											{globalMessages.hueIntensity}
-										</label>
-										<output htmlFor={intensityId}>{level}</output>
-									</Row>
-									<input
-										id={intensityId}
-										type='range'
-										min={1}
-										max={10}
-										step={1}
-										value={level}
-										disabled={!selected.style}
-										onChange={(event) =>
-											setLevel(event.currentTarget.valueAsNumber)
-										}
-									/>
-								</Col>
-							</Col>
-						</div>
-					</>
+				{StylingPaletteControls && (
+					<Suspense>
+						<StylingPaletteControls
+							container={frameRef}
+							palettes={palettes}
+							selected={selected}
+							onSelect={setSelected}
+							level={level}
+							onLevel={setLevel}
+						/>
+					</Suspense>
 				)}
 			</Col>
 		</Col>

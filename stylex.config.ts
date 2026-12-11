@@ -4,6 +4,7 @@ const LIGHTNING_CSS_FEATURE_LIGHT_DARK = 1 << 20
 
 export const stylexLightningCssOptions = {
 	exclude: LIGHTNING_CSS_FEATURE_LIGHT_DARK,
+	minify: true,
 } as const
 
 export function stylexRootCssInjectionTarget(fileName: string) {
@@ -12,4 +13,29 @@ export function stylexRootCssInjectionTarget(fileName: string) {
 
 export function stylexStorybookCssInjectionTarget(fileName: string) {
 	return /(^|\/)preview-[^/]+\.css$/.test(fileName)
+}
+
+type BundleHook = (this: unknown, options: unknown, bundle: object) => unknown
+
+/**
+ * Restricts StyleX's CSS injection to bundles that contain the injection target.
+ * Without it, every Vite environment lacking the target (Waku's client and SSR builds)
+ * falls back to its first CSS asset and receives a second copy of the stylesheet.
+ */
+export function stylexInjectOnlyIntoTarget<P extends object>(
+	plugin: P,
+	isTarget: (fileName: string) => boolean,
+): P {
+	const hooks = plugin as Partial<
+		Record<'generateBundle' | 'writeBundle', BundleHook>
+	>
+	for (const name of ['generateBundle', 'writeBundle'] as const) {
+		const hook = hooks[name]
+		if (!hook) continue
+		hooks[name] = function (options, bundle) {
+			if (!Object.keys(bundle).some(isTarget)) return
+			return hook.call(this, options, bundle)
+		}
+	}
+	return plugin
 }
