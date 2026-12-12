@@ -27,9 +27,9 @@ async function QRCode({
 
 export function QRView({ href, name }: { href: string; name: string }) {
 	return (
-		<Col align='center' gap={5}>
+		<Col align='center' gap='5'>
 			<QRCode alt={name} href={href} {...stylex.props(styles.qr)} />
-			<Box fontSize={4} fontWeight='bold' as='a' href={href}>
+			<Box fontSize='4' fontWeight='bold' as='a' href={href}>
 				{name}
 			</Box>
 		</Col>

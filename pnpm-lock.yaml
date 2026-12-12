@@ -284,8 +284,8 @@ importers:
         specifier: 1.66.0
         version: 1.66.0
       '@prncss-xyz/config':
-        specifier: ^0.5.1
-        version: 0.5.1(oxfmt@0.82.0(vite-plus@1.10.0(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.0)(terser@5.51.4)(typescript@7.0.2)(yaml@2.9.1)))(oxlint@1.97.0(vite-plus@1.10.0(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.0)(terser@5.51.4)(typescript@7.0.2)(yaml@2.9.1)))(tsrs@7.1.0-rc.1)
+        specifier: ^0.6.0
+        version: 0.6.0(oxfmt@0.82.0(vite-plus@1.10.0(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.0)(terser@5.51.4)(typescript@7.0.2)(yaml@2.9.1)))(oxlint@1.97.0(vite-plus@1.10.0(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.0)(terser@5.51.4)(typescript@7.0.2)(yaml@2.9.1)))(tsrs@7.1.0-rc.1)
       '@storybook/addon-docs':
         specifier: ^11.0.4
         version: 11.0.4(@types/react@19.3.3)(storybook@11.0.4(@types/react@19.3.3)(react@19.3.1))
@@ -2012,8 +2012,8 @@ packages:
   '@polka/url@1.0.0-next.29':
     resolution: {integrity: sha512-wwQAWhWSuHaag8c4q/KN/vCoeOJYshAIvMQwD4GpSb3OiZklFfvAgmj0VCBBImRpuF/aFgIRzllXlVX93Jevww==}
 
-  '@prncss-xyz/config@0.5.1':
-    resolution: {integrity: sha512-ovAYPJNp0eSL4XExX8KJtTLj5FUwZ9MGsSXsZeIPgddKArC2p5+PQZwuBsI2/YYf6t7sPL+kES50eBOWxX8XbQ==}
+  '@prncss-xyz/config@0.6.0':
+    resolution: {integrity: sha512-wooh7JwoSgAqRky7y6J+iYZyTpMkqsUeBbiHyohkd07DzyRc1A11YoMTuJDK3wroLKXLBmZTw+iVPXCUL0VVcg==}
     hasBin: true
     peerDependencies:
       oxfmt: ^0
@@ -5805,7 +5805,7 @@ snapshots:
 
   '@polka/url@1.0.0-next.29': {}
 
-  '@prncss-xyz/config@0.5.1(oxfmt@0.82.0(vite-plus@1.10.0(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.0)(terser@5.51.4)(typescript@7.0.2)(yaml@2.9.1)))(oxlint@1.97.0(vite-plus@1.10.0(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.0)(terser@5.51.4)(typescript@7.0.2)(yaml@2.9.1)))(tsrs@7.1.0-rc.1)':
+  '@prncss-xyz/config@0.6.0(oxfmt@0.82.0(vite-plus@1.10.0(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.0)(terser@5.51.4)(typescript@7.0.2)(yaml@2.9.1)))(oxlint@1.97.0(vite-plus@1.10.0(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.0)(terser@5.51.4)(typescript@7.0.2)(yaml@2.9.1)))(tsrs@7.1.0-rc.1)':
     dependencies:
       '@stylexjs/eslint-plugin': 0.19.2
       oxc-parser: 0.161.0

@@ -342,21 +342,21 @@ type BoxBaseProps<E extends React.ElementType = React.ElementType> = {
 	minH?: 'none' | 'full' | 'readable' | 'halfViewport' | 'swatch'
 	minW?: 'none' | 'full' | 'readable' | 'halfViewport' | 'swatch'
 	w?: 'none' | 'full' | 'readable' | 'halfViewport' | 'swatch'
-	p?: 'none' | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8
-	pb?: 'none' | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8
-	pl?: 'none' | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8
-	pr?: 'none' | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8
-	pt?: 'none' | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8
+	p?: 'none' | '1' | '2' | '3' | '4' | '5' | '6' | '7' | '8'
+	pb?: 'none' | '1' | '2' | '3' | '4' | '5' | '6' | '7' | '8'
+	pl?: 'none' | '1' | '2' | '3' | '4' | '5' | '6' | '7' | '8'
+	pr?: 'none' | '1' | '2' | '3' | '4' | '5' | '6' | '7' | '8'
+	pt?: 'none' | '1' | '2' | '3' | '4' | '5' | '6' | '7' | '8'
 	fontFamily?: 'base' | 'heading'
-	fontSize?: 1 | 2 | 3 | 4 | 5 | 6
+	fontSize?: '1' | '2' | '3' | '4' | '5' | '6'
 	fontWeight?: 'light' | 'normal' | 'semi' | 'bold'
 	italic?: boolean
 	underline?: boolean
 	monospace?: boolean
-	px?: 'none' | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8
-	py?: 'none' | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8
-	gap?: 'none' | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8
-	grow?: 1
+	px?: 'none' | '1' | '2' | '3' | '4' | '5' | '6' | '7' | '8'
+	py?: 'none' | '1' | '2' | '3' | '4' | '5' | '6' | '7' | '8'
+	gap?: 'none' | '1' | '2' | '3' | '4' | '5' | '6' | '7' | '8'
+	grow?: '1'
 	align?: 'baseline' | 'center' | 'end' | 'start' | 'stretch'
 	justify?: 'around' | 'between' | 'center' | 'end' | 'start'
 	textAlign?: 'center' | 'left'
@@ -364,7 +364,7 @@ type BoxBaseProps<E extends React.ElementType = React.ElementType> = {
 	bg?: 'black' | 'background' | 'text' | 'muted' | 'primary' | 'accent' | 'accentBg'
 	borderColor?: 'black' | 'background' | 'text' | 'muted' | 'primary' | 'accent' | 'accentBg'
 	border?: 'bottom' | 'around'
-	borderRadius?: 1 | 'round'
+	borderRadius?: '1' | 'round'
 	borderWidth?: 'none' | 'hairline' | 'thin' | 'medium' | 'thick'
 	style?: stylex.StyleXStyles
 }

@@ -101,13 +101,13 @@ export function StylingPaletteControls({
 					{...stylex.props(styles.positioner)}
 				>
 					<Popover.Popup {...stylex.props(styles.popup)}>
-						<Col gap={3}>
+						<Col gap='3'>
 							<Fieldset.Root
 								render={
 									<RadioGroup value={selected} onValueChange={onSelect} />
 								}
 							>
-								<Col gap={3}>
+								<Col gap='3'>
 									<Fieldset.Legend>{globalMessages.palette}</Fieldset.Legend>
 									{palettes.map((palette) => (
 										<Radio.Root
@@ -116,7 +116,7 @@ export function StylingPaletteControls({
 											render={<div />}
 											{...stylex.props(styles.option)}
 										>
-											<Row gap={4} align='center'>
+											<Row gap='4' align='center'>
 												<Row aria-hidden='true'>
 													{palette.colors.map((color) => (
 														<span
@@ -131,7 +131,7 @@ export function StylingPaletteControls({
 									))}
 								</Col>
 							</Fieldset.Root>
-							<Col gap={3}>
+							<Col gap='3'>
 								<Row justify='between'>
 									<label htmlFor={intensityId}>
 										{globalMessages.hueIntensity}

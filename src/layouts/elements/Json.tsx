@@ -12,7 +12,7 @@ export function Json({
 	...rest
 }: { u: unknown } & Omit<BoxProps<'div'>, 'children'>) {
 	return (
-		<Box monospace fontSize={2} p={4} {...rest}>
+		<Box monospace fontSize='2' p='4' {...rest}>
 			<JsonPre u={u} />
 		</Box>
 	)

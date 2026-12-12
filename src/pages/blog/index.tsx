@@ -18,11 +18,11 @@ const sortedBlogs = allBlogs.toSorted(
 
 export default async function PostsIndex() {
 	return (
-		<Col p={5} grow={1}>
+		<Col p='5' grow='1'>
 			<PageMeta {...page} />
 			<MD>{page.content}</MD>
 			{sortedBlogs.length ? (
-				<Col as='ul' gap={6}>
+				<Col as='ul' gap='6'>
 					{sortedBlogs.map((post) => (
 						<li key={post.slug}>
 							<NavLink to={`/blog/${post._meta.path}`}>

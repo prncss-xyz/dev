@@ -114,16 +114,16 @@ export function StylingPalette({
 					styles.tint(contentBackground(selected.colors, level)),
 			]}
 			w='full'
-			grow={1}
+			grow='1'
 			align='center'
 		>
 			{header}
 			<Col
 				style={[styles.panel, selected.style]}
 				w='full'
-				grow={1}
-				pb={6}
-				gap={7}
+				grow='1'
+				pb='6'
+				gap='7'
 				align='center'
 				justify='start'
 			>

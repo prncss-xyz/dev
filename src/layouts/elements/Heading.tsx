@@ -3,12 +3,12 @@ import { type ElementType } from 'react'
 import { Box, type BoxProps } from '../Box'
 
 const fontSizes = {
-	1: 6,
-	2: 5,
-	3: 4,
-	4: 3,
-	5: 2,
-	6: 1,
+	1: '6',
+	2: '5',
+	3: '4',
+	4: '3',
+	5: '2',
+	6: '1',
 } as const
 
 function createHeading(
@@ -21,7 +21,7 @@ function createHeading(
 				as={baseElement}
 				fontFamily='heading'
 				fontWeight='semi'
-				pt={3}
+				pt='3'
 				textAlign='center'
 				fontSize={fontSizes[baseSize]}
 				{...rest}

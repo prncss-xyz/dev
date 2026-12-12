@@ -11,7 +11,7 @@ import { getOne } from '@/utils/getOne'
 export default async function BlogPage({ slug }: { slug: string }) {
 	const blog = getOne(allBlogs, (blog) => blog.slug === slug)
 	return (
-		<Col p={5} grow={1}>
+		<Col p='5' grow='1'>
 			<PageMeta {...blog} />
 			<Row>
 				<Box

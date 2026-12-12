@@ -14,7 +14,7 @@ const mediaIcons = {
 
 export function LinkIcons() {
 	return (
-		<Row gap={4}>
+		<Row gap='4'>
 			{links.map((link) => (
 				<IconLink
 					key={link.type}

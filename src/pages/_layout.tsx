@@ -89,18 +89,18 @@ export default async function RootLayout({
 							<Col w='full' align='center'>
 								<Row
 									style={styles.headerContents}
-									pb={4}
-									gap={5}
+									pb='4'
+									gap='5'
 									maxW='full'
 									w='readable'
 									wrap
 									align='center'
 									justify='between'
 								>
-									<Box as={NavLink} to='/' fontSize={5}>
+									<Box as={NavLink} to='/' fontSize='5'>
 										{title}
 									</Box>
-									<Row gap={5} wrap>
+									<Row gap='5' wrap>
 										{allPages.map(({ slug, title }) => {
 											const to = '/' + (slug === 'about' ? '' : slug)
 											return (
@@ -109,7 +109,7 @@ export default async function RootLayout({
 													key={to}
 													to={to}
 													style={styles.navLink}
-													fontSize={4}
+													fontSize='4'
 												>
 													{title}
 												</Box>
@@ -135,10 +135,10 @@ export default async function RootLayout({
 						w='readable'
 						style={[styles.panel, styles.footer]}
 						justify='center'
-						py={4}
+						py='4'
 						color='accent'
 						bg='background'
-						gap={4}
+						gap='4'
 						as='footer'
 					>
 						<LinkIcons />

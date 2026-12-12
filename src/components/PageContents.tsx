@@ -110,8 +110,8 @@ export function PageContents({ children }: { children: ReactNode }) {
 	}, [path])
 
 	return (
-		<Col ref={layersRef} grow={1} style={styles.layers}>
-			<Col ref={contentRef} grow={1} style={styles.content}>
+		<Col ref={layersRef} grow='1' style={styles.layers}>
+			<Col ref={contentRef} grow='1' style={styles.content}>
 				{children}
 			</Col>
 		</Col>
