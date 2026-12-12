@@ -12,6 +12,10 @@ const styles = stylex.create({
 		borderLeftStyle: 'solid',
 		borderLeftWidth: borderWidth.thick,
 		paddingLeft: spaces[4],
+		marginBottom: spaces[5],
+		marginLeft: `calc(${spaces[6]} + ${spaces[4]})`,
+		marginRight: `calc(${spaces[6]} + ${spaces[4]})`,
+		marginTop: spaces[5],
 	},
 })
 
