@@ -4,6 +4,7 @@ import { type ComponentProps, Fragment } from 'react'
 
 import { siteFontFamily, siteWebfontCssUrl } from '../../../fontConstants'
 import { embedWebfontCss } from '../../utils/embedWebfontCss'
+import { sizes } from '../tokens/sizes.stylex'
 import { A } from './A'
 import { Blockquote } from './Blockquote'
 import { H1, H2, H3 } from './Heading'
@@ -15,7 +16,7 @@ import { Small, Sub, Sup } from './Small'
 
 const styles = stylex.create({
 	img: {
-		maxHeight: '50vh',
+		maxHeight: sizes.halfViewport,
 	},
 })
 

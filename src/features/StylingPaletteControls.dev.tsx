@@ -10,8 +10,11 @@ import { FaPalette } from 'react-icons/fa6'
 
 import { Col, Row } from '@/layouts/Box'
 import { borderRadii } from '@/layouts/tokens/borderRadii.stylex'
+import { borderWidth } from '@/layouts/tokens/borderWidth.stylex'
 import { colors } from '@/layouts/tokens/colors.stylex'
+import { sizes } from '@/layouts/tokens/sizes.stylex'
 import { spaces } from '@/layouts/tokens/spaces.stylex'
+import { zIndices } from '@/layouts/tokens/zIndices.stylex'
 import { globalMessages } from '@/messages'
 
 import type { Palette } from './StylingPalette'
@@ -21,7 +24,7 @@ const styles = stylex.create({
 		position: 'fixed',
 		bottom: spaces[5],
 		right: spaces[5],
-		zIndex: 20,
+		zIndex: zIndices.overlay,
 		borderRadius: borderRadii[1],
 		backgroundColor: colors.background,
 		color: colors.text,
@@ -29,7 +32,7 @@ const styles = stylex.create({
 		cursor: 'pointer',
 	},
 	positioner: {
-		zIndex: 20,
+		zIndex: zIndices.overlay,
 	},
 	popup: {
 		borderRadius: borderRadii[1],
@@ -48,15 +51,15 @@ const styles = stylex.create({
 			default: null,
 			':is([data-checked])': 'solid',
 		},
-		outlineWidth: '2px',
+		outlineWidth: borderWidth.medium,
 		borderRadius: borderRadii[1],
 		padding: spaces[4],
 		cursor: 'pointer',
 	},
 	swatch: (color: string) => ({
 		backgroundColor: color,
-		width: '20px',
-		height: '20px',
+		width: sizes.swatch,
+		height: sizes.swatch,
 	}),
 })
 

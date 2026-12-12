@@ -32,36 +32,48 @@ const hStyles = stylex.create({
 	none: { height: sizes.none },
 	full: { height: sizes.full },
 	readable: { height: sizes.readable },
+	halfViewport: { height: sizes.halfViewport },
+	swatch: { height: sizes.swatch },
 })
 
 const maxHStyles = stylex.create({
 	none: { maxHeight: sizes.none },
 	full: { maxHeight: sizes.full },
 	readable: { maxHeight: sizes.readable },
+	halfViewport: { maxHeight: sizes.halfViewport },
+	swatch: { maxHeight: sizes.swatch },
 })
 
 const maxWStyles = stylex.create({
 	none: { maxWidth: sizes.none },
 	full: { maxWidth: sizes.full },
 	readable: { maxWidth: sizes.readable },
+	halfViewport: { maxWidth: sizes.halfViewport },
+	swatch: { maxWidth: sizes.swatch },
 })
 
 const minHStyles = stylex.create({
 	none: { minHeight: sizes.none },
 	full: { minHeight: sizes.full },
 	readable: { minHeight: sizes.readable },
+	halfViewport: { minHeight: sizes.halfViewport },
+	swatch: { minHeight: sizes.swatch },
 })
 
 const minWStyles = stylex.create({
 	none: { minWidth: sizes.none },
 	full: { minWidth: sizes.full },
 	readable: { minWidth: sizes.readable },
+	halfViewport: { minWidth: sizes.halfViewport },
+	swatch: { minWidth: sizes.swatch },
 })
 
 const wStyles = stylex.create({
 	none: { width: sizes.none },
 	full: { width: sizes.full },
 	readable: { width: sizes.readable },
+	halfViewport: { width: sizes.halfViewport },
+	swatch: { width: sizes.swatch },
 })
 
 const pStyles = stylex.create({
@@ -314,7 +326,9 @@ const borderRadiusStyles = stylex.create({
 
 const borderWidthStyles = stylex.create({
 	none: { borderWidth: borderWidth.none },
+	hairline: { borderWidth: borderWidth.hairline },
 	thin: { borderWidth: borderWidth.thin },
+	medium: { borderWidth: borderWidth.medium },
 	thick: { borderWidth: borderWidth.thick },
 })
 
@@ -322,12 +336,12 @@ type BoxBaseProps<E extends React.ElementType = React.ElementType> = {
 	as?: E
 	flex?: 'col' | 'row'
 	wrap?: boolean
-	h?: 'none' | 'full' | 'readable'
-	maxH?: 'none' | 'full' | 'readable'
-	maxW?: 'none' | 'full' | 'readable'
-	minH?: 'none' | 'full' | 'readable'
-	minW?: 'none' | 'full' | 'readable'
-	w?: 'none' | 'full' | 'readable'
+	h?: 'none' | 'full' | 'readable' | 'halfViewport' | 'swatch'
+	maxH?: 'none' | 'full' | 'readable' | 'halfViewport' | 'swatch'
+	maxW?: 'none' | 'full' | 'readable' | 'halfViewport' | 'swatch'
+	minH?: 'none' | 'full' | 'readable' | 'halfViewport' | 'swatch'
+	minW?: 'none' | 'full' | 'readable' | 'halfViewport' | 'swatch'
+	w?: 'none' | 'full' | 'readable' | 'halfViewport' | 'swatch'
 	p?: 'none' | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8
 	pb?: 'none' | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8
 	pl?: 'none' | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8
@@ -351,7 +365,7 @@ type BoxBaseProps<E extends React.ElementType = React.ElementType> = {
 	borderColor?: 'black' | 'background' | 'text' | 'muted' | 'primary' | 'accent' | 'accentBg'
 	border?: 'bottom' | 'around'
 	borderRadius?: 1 | 'round'
-	borderWidth?: 'none' | 'thin' | 'thick'
+	borderWidth?: 'none' | 'hairline' | 'thin' | 'medium' | 'thick'
 	style?: stylex.StyleXStyles
 }
 

@@ -1,11 +1,12 @@
 import * as stylex from '@stylexjs/stylex'
 
 import { Box, type BoxProps } from '../Box'
+import { indents } from '../tokens/indents.stylex'
 
 const styles = stylex.create({
-	li: { paddingInlineStart: '0.6em' },
+	li: { paddingInlineStart: indents.listItem },
 	ol: {
-		paddingInlineStart: '1.4em',
+		paddingInlineStart: indents.list,
 	},
 	ol0: {
 		listStyleType: 'decimal',
@@ -17,7 +18,7 @@ const styles = stylex.create({
 		listStyleType: 'lower-roman',
 	},
 	ul: {
-		paddingInlineStart: '1.4em',
+		paddingInlineStart: indents.list,
 	},
 	ul0: {
 		listStyleType: 'disc',

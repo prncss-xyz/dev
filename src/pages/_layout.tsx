@@ -17,22 +17,19 @@ import { breakpoints } from '@/layouts/tokens/breakpoints.stylex'
 import { colors } from '@/layouts/tokens/colors.stylex'
 import { sizes } from '@/layouts/tokens/sizes.stylex'
 import { spaces } from '@/layouts/tokens/spaces.stylex'
+import { zIndices } from '@/layouts/tokens/zIndices.stylex'
 import { basePath } from '@/meta'
 const { title, description } = settings
 
 const styles = stylex.create({
 	header: {
 		width: sizes.full,
-		zIndex: 10,
+		zIndex: zIndices.header,
 		backgroundColor: colors.background,
 		backgroundImage: `linear-gradient(${colors.black}, ${colors.black})`,
 		backgroundPosition: 'bottom',
 		backgroundRepeat: 'no-repeat',
-		backgroundSize: {
-			default: '100% 1px',
-			'@media (min-resolution: 2dppx)': '100% 0.5px',
-			'@media (min-resolution: 3dppx)': '100% 0.333333px',
-		},
+		backgroundSize: `100% ${borderWidth.hairline}`,
 	},
 	headerContents: {
 		// Keep an opaque background behind the links for contrast checking,
@@ -41,11 +38,11 @@ const styles = stylex.create({
 		backgroundClip: 'content-box',
 		paddingLeft: {
 			default: spaces[5],
-			[breakpoints.md]: '0px',
+			[breakpoints.md]: 0,
 		},
 		paddingRight: {
 			default: spaces[5],
-			[breakpoints.md]: '0px',
+			[breakpoints.md]: 0,
 		},
 	},
 	navLink: {
@@ -56,7 +53,7 @@ const styles = stylex.create({
 	},
 	panel: {
 		borderRadius: {
-			default: '0px',
+			default: 0,
 			[breakpoints.md]: borderRadii[1],
 		},
 	},
