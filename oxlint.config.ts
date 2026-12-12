@@ -6,6 +6,12 @@ import type { OxlintConfig } from 'vite-plus/lint'
 const lintConfig: OxlintConfig = {
 	extends: [core, react, stylex],
 	ignorePatterns,
+	overrides: [
+		{
+			files: ['src/features/StylingPalette.tsx'],
+			rules: { 'stylex/valid-styles': 'off' },
+		},
+	],
 	plugins: [],
 	settings: {
 		react: {

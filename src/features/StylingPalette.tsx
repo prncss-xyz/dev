@@ -10,6 +10,8 @@ import { spaces } from '@/layouts/tokens/spaces.stylex'
 import { globalMessages } from '@/messages'
 import { tint } from '@/utils/tint'
 
+const originalColors = ['#303030', '#686868', '#484848'] as const
+
 const styles = stylex.create({
 	frame: {
 		paddingTop: {
@@ -20,7 +22,7 @@ const styles = stylex.create({
 	},
 	panel: {
 		paddingTop: { default: spaces[7], [breakpoints.md]: spaces[8] },
-		backgroundColor: '#303030',
+		backgroundColor: originalColors[0],
 		backgroundImage: `url("${stylex.env.basePath}images/hex-pattern.svg")`,
 		backgroundPosition: '0 -44.500383px',
 		backgroundRepeat: 'repeat',
@@ -45,7 +47,7 @@ const styles = stylex.create({
 const palettes = [
 	{
 		name: globalMessages.originalPalette,
-		colors: ['#303030', '#686868', '#484848'],
+		colors: originalColors,
 		style: null,
 	},
 	{
