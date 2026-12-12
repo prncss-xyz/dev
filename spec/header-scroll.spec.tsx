@@ -6,7 +6,7 @@ for (const width of [1280, 390]) {
 		await page.setViewportSize({ width, height: 400 })
 		await page.goto(buildBasePath(process.env))
 		await page.waitForLoadState('networkidle')
-		const header = page.locator('header')
+		const header = page.getByRole('banner')
 		const initial = await header.boundingBox()
 		expect(initial).not.toBeNull()
 		const height = initial!.height

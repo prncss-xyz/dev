@@ -10,10 +10,10 @@ test('switches the background pattern between palettes', async ({ page }) => {
 		.getByRole('radiogroup', { name: 'Palette' })
 		.getByRole('radio', { name: 'Original' })
 	await expect(page.getByRole('radio', { name: 'Classic #208' })).toBeChecked()
-	await expect(page.locator('output')).toHaveText('8')
-	const main = page.locator('main')
+	await expect(page.getByRole('status')).toHaveText('8')
+	const main = page.getByRole('main')
 	const panel = main.locator('..')
-	const header = page.locator('header')
+	const header = page.getByRole('banner')
 	const frame = header.locator('..')
 	for (const [number, light, dark] of [
 		[148, 'rgb(202, 239, 246)', 'rgb(38, 30, 6)'],
@@ -39,7 +39,7 @@ test('switches the background pattern between palettes', async ({ page }) => {
 	}
 	const intensity = page.getByRole('slider', { name: 'Hue intensity' })
 	await intensity.fill('10')
-	await expect(page.locator('output')).toHaveText('10')
+	await expect(page.getByRole('status')).toHaveText('10')
 	await expect(main).toHaveCSS('background-color', 'rgb(197, 239, 255)')
 	await original.click()
 	await expect(intensity).toBeDisabled()

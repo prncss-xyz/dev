@@ -5,7 +5,7 @@ test('renders the default palette without the styling palette in production', as
 	page,
 }) => {
 	await page.goto(buildBasePath(process.env))
-	const main = page.locator('main')
+	const main = page.getByRole('main')
 	await expect(main).toBeVisible()
 	await expect(main.locator('..')).toHaveCSS(
 		'background-image',

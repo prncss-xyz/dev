@@ -1,4 +1,4 @@
-# AI Agent Guidelines (AGENT.md)
+# AI Agent Guidelines (AGENTS.md)
 
 ## Commands & Tasks
 
@@ -25,6 +25,12 @@ Style parts by spreading `stylex.props(...)` on them. A part's `render` prop tak
 ### Text
 
 All natural-language text the site renders, including `aria-label`, `title`, `alt` and document titles, comes from content-collections (`content/`) or from messages built with `createMessages` (`src/messages.ts`). Never write such text as a literal in components. Interpolated messages are functions: `(_ctx, value: T) => string`.
+
+### Tests
+
+E2E specs (`spec/`) locate elements by the natural-language text users perceive, preferring in order: ARIA role (`getByRole`, with an accessible name when needed), then `aria-label` (`getByLabel`), then visible text (`getByText`). CSS selectors are a last resort for structure no role exposes.
+
+Component tests assert message keys, never wording: under Vitest (`MODE === 'test'`) `createMessages` uses `dumper()`, so each message renders as `JSON.stringify([locale, key, ...args])`, e.g. `["en","classicPalette",208]`.
 
 Proper names that are never translated, such as service or brand names, are data rather than natural language: keep them in a data module next to the values they label, not in messages.
 

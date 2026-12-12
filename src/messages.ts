@@ -1,11 +1,15 @@
 import {
 	configSingle,
 	createMessageCtx,
+	dumper,
 	intl,
 	plural,
 } from '@prncss-xyz/react-utils'
 
-export const createMessages = configSingle('en')
+export const createMessages = configSingle(
+	'en',
+	import.meta.env.MODE === 'test' ? dumper() : undefined,
+)
 
 const getCtx = createMessageCtx({
 	plural: plural(),
