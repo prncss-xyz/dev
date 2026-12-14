@@ -43,6 +43,9 @@ export default defineConfig({
 	},
 	fmt,
 	lint,
+	optimizeDeps: {
+		exclude: ['@prncss-xyz/react-utils'],
+	},
 	plugins: [
 		stubDevModules,
 		// the StyleX Vite plugin (@stylexjs/unplugin), keeps file watchers and cause the Vite dev server to keep alive when tests have completed
@@ -66,9 +69,7 @@ export default defineConfig({
 					stylexRootCssInjectionTarget,
 				),
 		react({ compiler: true }),
-		contentCollections({
-			isEnabled: () => !process.env.VITEST,
-		}),
+		contentCollections({ isEnabled: () => !process.env.VITEST }),
 		ViteWebfontDownload(viteWebfontDownloadConfig),
 		injectWebfontToCss(),
 	],
