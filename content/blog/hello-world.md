@@ -7,6 +7,10 @@ date: 2026-06-11
 
 This is the content of the post.
 
+Water is H<sub>2</sub>O, and Einstein wrote E = mc<sup>2</sup>. Both subscript and superscript work inline, like x<sub>i</sub><sup>n</sup> in a formula.
+
+> This is some quoted text.
+
 ```js
 const x = 3
 ```
