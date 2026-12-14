@@ -13,8 +13,7 @@ const styles = stylex.create({
 	root: {
 		backgroundColor: colors.background,
 		color: colors.text,
-		overflowY: 'auto',
-		scrollbarWidth: 'none',
+		scrollbarGutter: 'stable',
 		height: '100%',
 	},
 	body: {

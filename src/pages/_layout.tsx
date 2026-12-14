@@ -9,7 +9,6 @@ import { PageMeta } from '@/components/PageMeta'
 import { LinkIcons } from '@/features/LinkIcons'
 import { StylingPalette } from '@/features/StylingPalette'
 import { Box, Col, Row } from '@/layouts/Box'
-import { DocumentScrollbars } from '@/layouts/DocumentScrollbars'
 import { Header } from '@/layouts/Header'
 import { borderRadii } from '@/layouts/tokens/borderRadii.stylex'
 import { borderWidth } from '@/layouts/tokens/borderWidth.stylex'
@@ -82,7 +81,6 @@ export default async function RootLayout({
 					href={basePath + 'images/favicon.svg'}
 				/>
 				<DevStyleXInject />
-				<DocumentScrollbars />
 				<StylingPalette
 					header={
 						<Header style={styles.header}>
