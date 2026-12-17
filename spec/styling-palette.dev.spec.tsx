@@ -1,5 +1,26 @@
+import { execSync } from 'node:child_process'
+
 import { expect, test } from '@playwright/test'
 import { buildBasePath } from '@prncss-xyz/react-utils'
+
+function git(command: string) {
+	return execSync(`git ${command}`, { encoding: 'utf8' }).trim()
+}
+const branch = git('branch --show-current') || git('rev-parse --short HEAD')
+
+test('shows the git branch in the trigger, closed and open', async ({
+	page,
+}) => {
+	await page.goto(buildBasePath(process.env))
+	await page.waitForLoadState('networkidle')
+	const name = `Styling (branch: ${branch})`
+	const trigger = page.getByRole('button', { name, exact: true })
+	await expect(trigger).toHaveAttribute('title', name)
+	await expect(trigger).toContainText(branch)
+	await trigger.click()
+	await expect(page.getByRole('radiogroup', { name: 'Palette' })).toBeVisible()
+	await expect(trigger).toContainText(branch)
+})
 
 test('switches the background pattern between palettes', async ({ page }) => {
 	await page.goto(buildBasePath(process.env))

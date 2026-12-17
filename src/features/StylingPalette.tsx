@@ -7,7 +7,6 @@ import { Col } from '@/layouts/Box'
 import { breakpoints } from '@/layouts/tokens/breakpoints.stylex'
 import { colors } from '@/layouts/tokens/colors.stylex'
 import { spaces } from '@/layouts/tokens/spaces.stylex'
-import { globalMessages } from '@/messages'
 import { tint } from '@/utils/tint'
 
 const originalColors = ['#303030', '#686868', '#484848'] as const
@@ -46,27 +45,27 @@ const styles = stylex.create({
 
 const palettes = [
 	{
-		name: globalMessages.originalPalette,
+		classic: null,
 		colors: originalColors,
 		style: null,
 	},
 	{
-		name: globalMessages.classicPalette(148),
+		classic: 148,
 		colors: ['#d6b43e', '#fcb315', '#0093a5'],
 		style: styles.classic148,
 	},
 	{
-		name: globalMessages.classicPalette(167),
+		classic: 167,
 		colors: ['#c2ae93', '#a7d4e4', '#064f6e'],
 		style: styles.classic167,
 	},
 	{
-		name: globalMessages.classicPalette(188),
+		classic: 188,
 		colors: ['#788860', '#97acc8', '#96d1aa'],
 		style: styles.classic188,
 	},
 	{
-		name: globalMessages.classicPalette(208),
+		classic: 208,
 		colors: ['#f5ecc2', '#099197', '#007190'],
 		style: styles.classic208,
 	},

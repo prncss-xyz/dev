@@ -11,7 +11,7 @@ export const createMessages = configSingle(
 	import.meta.env.MODE === 'test' ? dumper() : undefined,
 )
 
-const getCtx = createMessageCtx({
+export const getCtx = createMessageCtx({
 	plural: plural(),
 	number: intl('NumberFormat', {}, 'format'),
 })
@@ -21,9 +21,4 @@ export const globalMessages = createMessages(getCtx, {
 	comingSoon: 'Coming soon.',
 	rssFeed: 'RSS feed',
 	qrTitle: (_ctx, title: string) => `QR CODE - ${title}`,
-	styling: 'Styling',
-	palette: 'Palette',
-	originalPalette: 'Original',
-	classicPalette: (_ctx, number: number) => `Classic #${number}`,
-	hueIntensity: 'Hue intensity',
 })

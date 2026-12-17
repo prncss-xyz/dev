@@ -1,3 +1,5 @@
+import { strict as assert } from 'node:assert'
+import { execFileSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 
 import contentCollections from '@content-collections/vite'
@@ -17,7 +19,7 @@ import {
 } from './stylex.config'
 
 /**
- * Stubs `*.dev.tsx` modules out of production builds. Rolldown still loads modules
+ * Stubs `*.dev.ts` and `*.dev.tsx` modules out of production builds. Rolldown still loads modules
  * imported from dead `import.meta.env.DEV` branches, and StyleX would then ship their CSS.
  */
 const stubDevModules = {
@@ -28,6 +30,36 @@ const stubDevModules = {
 		if (/\.dev\.tsx?$/.test(id)) return 'export {}'
 	},
 } as const
+
+const gitBranchId = 'virtual:git-branch'
+const resolvedGitBranchId = `\0${gitBranchId}`
+
+/**
+ * Serves the branch the dev server runs on (the abbreviated commit SHA on a detached HEAD)
+ * as the `virtual:git-branch` module. Git runs on first load and the result is kept for the process.
+ */
+function gitBranchPlugin() {
+	let cachedBranch: string | undefined
+	return {
+		name: 'git-branch',
+		apply: 'serve',
+		resolveId(id: string) {
+			if (id === gitBranchId) return resolvedGitBranchId
+		},
+		load(id: string) {
+			if (id !== resolvedGitBranchId) return
+			if (cachedBranch === undefined) {
+				function git(...args: string[]) {
+					return execFileSync('git', args, { encoding: 'utf8' }).trim()
+				}
+				cachedBranch =
+					git('branch', '--show-current') || git('rev-parse', '--short', 'HEAD')
+				assert(cachedBranch)
+			}
+			return `export const branch = ${JSON.stringify(cachedBranch)}`
+		},
+	} as const
+}
 
 export default defineConfig({
 	build: {
@@ -48,6 +80,7 @@ export default defineConfig({
 	},
 	plugins: [
 		stubDevModules,
+		gitBranchPlugin(),
 		// the StyleX Vite plugin (@stylexjs/unplugin), keeps file watchers and cause the Vite dev server to keep alive when tests have completed
 		process.env.VITEST
 			? null

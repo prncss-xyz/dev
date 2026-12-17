@@ -7,16 +7,18 @@ import { RadioGroup } from '@base-ui/react/radio-group'
 import * as stylex from '@stylexjs/stylex'
 import { useId, type RefObject } from 'react'
 import { FaPalette } from 'react-icons/fa6'
+import { branch } from 'virtual:git-branch'
 
 import { Col, Row } from '@/layouts/Box'
 import { borderRadii } from '@/layouts/tokens/borderRadii.stylex'
 import { borderWidth } from '@/layouts/tokens/borderWidth.stylex'
 import { colors } from '@/layouts/tokens/colors.stylex'
+import { devSizes } from '@/layouts/tokens/devSizes.stylex'
 import { sizes } from '@/layouts/tokens/sizes.stylex'
 import { spaces } from '@/layouts/tokens/spaces.stylex'
 import { zIndices } from '@/layouts/tokens/zIndices.stylex'
-import { globalMessages } from '@/messages'
 
+import { stylingMessages } from './stylingMessages.dev'
 import type { Palette } from './StylingPalette'
 
 const styles = stylex.create({
@@ -25,11 +27,17 @@ const styles = stylex.create({
 		bottom: spaces[5],
 		right: spaces[5],
 		zIndex: zIndices.overlay,
-		borderRadius: borderRadii[1],
+		borderRadius: borderRadii.round,
 		backgroundColor: colors.background,
 		color: colors.text,
 		padding: spaces[4],
 		cursor: 'pointer',
+	},
+	branch: {
+		maxWidth: devSizes.branchName,
+		overflow: 'hidden',
+		textOverflow: 'ellipsis',
+		whiteSpace: 'nowrap',
 	},
 	positioner: {
 		zIndex: zIndices.overlay,
@@ -83,14 +91,18 @@ export function StylingPaletteControls({
 	onLevel: (level: number) => void
 }) {
 	const intensityId = useId()
+	const triggerName = stylingMessages.styling(branch)
 	return (
 		<Popover.Root>
 			<Popover.Trigger
-				aria-label={globalMessages.styling}
-				title={globalMessages.styling}
+				aria-label={triggerName}
+				title={triggerName}
 				{...stylex.props(styles.trigger)}
 			>
-				<FaPalette aria-hidden />
+				<Row gap='4' align='center'>
+					<FaPalette aria-hidden />
+					<span {...stylex.props(styles.branch)}>{branch}</span>
+				</Row>
 			</Popover.Trigger>
 			<Popover.Portal container={container}>
 				<Popover.Positioner
@@ -108,10 +120,10 @@ export function StylingPaletteControls({
 								}
 							>
 								<Col gap='3'>
-									<Fieldset.Legend>{globalMessages.palette}</Fieldset.Legend>
+									<Fieldset.Legend>{stylingMessages.palette}</Fieldset.Legend>
 									{palettes.map((palette) => (
 										<Radio.Root
-											key={palette.name}
+											key={palette.classic ?? 'original'}
 											value={palette}
 											render={<div />}
 											{...stylex.props(styles.option)}
@@ -125,7 +137,9 @@ export function StylingPaletteControls({
 														/>
 													))}
 												</Row>
-												{palette.name}
+												{palette.classic === null
+													? stylingMessages.originalPalette
+													: stylingMessages.classicPalette(palette.classic)}
 											</Row>
 										</Radio.Root>
 									))}
@@ -134,7 +148,7 @@ export function StylingPaletteControls({
 							<Col gap='3'>
 								<Row justify='between'>
 									<label htmlFor={intensityId}>
-										{globalMessages.hueIntensity}
+										{stylingMessages.hueIntensity}
 									</label>
 									<output htmlFor={intensityId}>{level}</output>
 								</Row>

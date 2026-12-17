@@ -36,7 +36,7 @@ Proper names that are never translated, such as service or brand names, are data
 
 ### Development-only Code
 
-Put dev-only UI in a `*.dev.tsx` module and load it with `lazy(() => import(...))` behind `import.meta.env.DEV`. Production builds stub `*.dev.tsx` modules (see `stubDevModules` in `vite.config.ts`), which keeps their StyleX rules out of the stylesheet; an `import.meta.env.DEV` branch alone still ships them.
+Put dev-only UI in a `*.dev.tsx` module and load it with `lazy(() => import(...))` behind `import.meta.env.DEV`. Put dev-only data and messages in a `*.dev.ts` module, imported only from other dev modules. Production builds stub `*.dev.ts` and `*.dev.tsx` modules (see `stubDevModules` in `vite.config.ts`), which keeps their StyleX rules and dev-only strings or data out of the build; an `import.meta.env.DEV` branch alone still ships them. Tokens used only by dev modules go in a `dev*.stylex.ts` file under `src/layouts/tokens/`, imported only from dev modules and not feeding `box.config.ts`, so they stay out of the build.
 
 ## React
 
