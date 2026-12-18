@@ -73,7 +73,7 @@ export default async function RootLayout({
 }) {
 	return (
 		<NavigationProvider>
-			<Col fontFamily='base' minH='full' align='center' justify='between'>
+			<Col minH='full' align='center' justify='between'>
 				<PageMeta title={title} description={description} />
 				<link
 					rel='icon'

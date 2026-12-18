@@ -6,6 +6,7 @@ import { lazy, Suspense, useRef, useState, type ReactNode } from 'react'
 import { Col } from '@/layouts/Box'
 import { breakpoints } from '@/layouts/tokens/breakpoints.stylex'
 import { colors } from '@/layouts/tokens/colors.stylex'
+import { fontFamilies } from '@/layouts/tokens/fontFamilies.stylex'
 import { spaces } from '@/layouts/tokens/spaces.stylex'
 import { tint } from '@/utils/tint'
 
@@ -38,6 +39,10 @@ const styles = stylex.create({
 	classic208: {
 		backgroundImage: `url("${stylex.env.basePath}images/hex-pattern-208.svg")`,
 	},
+	fonts: (base: string, heading: string) => ({
+		[fontFamilies.base]: base,
+		[fontFamilies.heading]: heading,
+	}),
 	tint: (background: string) => ({
 		[colors.background]: background,
 	}),
@@ -71,6 +76,10 @@ const palettes = [
 	},
 ] as const
 
+const defaultPalette = palettes[4]
+const defaultLevel = 8
+const defaultFont = 'Nunito'
+
 export type Palette = (typeof palettes)[number]
 
 const StylingPaletteControls = import.meta.env.DEV
@@ -101,14 +110,22 @@ export function StylingPalette({
 	header: ReactNode
 	children: ReactNode
 }) {
-	const [selected, setSelected] = useState<Palette>(palettes[4])
-	const [level, setLevel] = useState(8)
+	const [selected, setSelected] = useState<Palette>(defaultPalette)
+	const [level, setLevel] = useState(defaultLevel)
+	const [baseFont, setBaseFont] = useState(defaultFont)
+	const [headingFont, setHeadingFont] = useState(defaultFont)
 	const frameRef = useRef<HTMLDivElement>(null)
 	return (
 		<Col
 			ref={frameRef}
+			fontFamily='base'
 			style={[
 				styles.frame,
+				(baseFont !== defaultFont || headingFont !== defaultFont) &&
+					styles.fonts(
+						`"${baseFont}", sans-serif`,
+						`"${headingFont}", sans-serif`,
+					),
 				selected.style &&
 					styles.tint(contentBackground(selected.colors, level)),
 			]}
@@ -131,6 +148,21 @@ export function StylingPalette({
 					<Suspense>
 						<StylingPaletteControls
 							container={frameRef}
+							baseFont={baseFont}
+							headingFont={headingFont}
+							onBaseFont={(font) => {
+								setHeadingFont((heading) =>
+									heading === baseFont ? font : heading,
+								)
+								setBaseFont(font)
+							}}
+							onHeadingFont={setHeadingFont}
+							onReset={() => {
+								setSelected(defaultPalette)
+								setLevel(defaultLevel)
+								setBaseFont(defaultFont)
+								setHeadingFont(defaultFont)
+							}}
 							palettes={palettes}
 							selected={selected}
 							onSelect={setSelected}
