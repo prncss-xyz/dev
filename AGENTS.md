@@ -4,7 +4,8 @@
 
 - `pnpm typegen` generates route types
 - `pnpm exec vp run pre_commit` formats and fixes code, and runs all checks (types, linting, tests etc.)
-- `pnpm check:test` runs tests
+- `pnpm check:test:units` runs unit tests
+- `pnpm check:test:e2e` runs e2e tests
 
 ## Coding Standards & Guidelines
 
@@ -45,5 +46,5 @@ We use React compiler. **NEVER** use `useMemo` or `useCallback`.
 ## Boundaries & Guardrails
 
 - **DO NOT** use default CSS selectors or add raw styles outside of StyleX, except when defining styles in layout reset/reset.css.
-- **ALWAYS** take continuous values (lengths, sizes, spacing, radii, border widths, z-indices, colors, durations, font sizes and weights) from the StyleX tokens in `src/layouts/tokens/`; when none fits, add a token there (then run `pnpm gen:box` if the file feeds `box.config.ts`). Keywords (`flex-start`, `auto`, `none`, `inherit`), the neutral values `0` and `100%`, and CSS functions such as `calc()` stay inline, but the values inside the functions are tokens. The styles `StylingPalette` (`src/features/StylingPalette.tsx`) injects into the page, such as palette colors, pattern backgrounds and computed tints, are a dev experiment and take raw values freely; its own controls UI (`StylingPaletteControls.dev.tsx`) follows this rule.
+- **ALWAYS** take continuous values (lengths, sizes, spacing, radii, border widths, z-indices, colors, durations, font sizes and weights) from the StyleX tokens in `src/layouts/tokens/`; when none fits, add a token there (then run `pnpm gen:box` if the file feeds `box.config.ts`). Keywords (`flex-start`, `auto`, `none`, `inherit`), the neutral values `0` and `100%`, and CSS functions such as `calc()` stay inline, but the values inside the functions are tokens. The styles `StylingPalette` (`src/features/StylingPalette.tsx`) injects into the page, such as palette colors, pattern backgrounds and computed tints, are a dev experiment and take raw values freely; its own controls UI (`StylingPaletteControls.dev.tsx` and the `*.dev.tsx` parts it uses: `controlParts.dev.tsx`, `FontSelect.dev.tsx`, `PaletteSelect.dev.tsx`) follows this rule.
 - **ALWAYS** run `pnpm exec vp run pre_commit`.

@@ -1,4 +1,5 @@
 import * as stylex from '@stylexjs/stylex'
+import { type ComponentProps } from 'react'
 
 import { NavLink } from '@/components/NavLink'
 
@@ -13,26 +14,20 @@ const styles = stylex.create({
 	},
 })
 
-export function A({ children, href, style, ...rest }: ReElemProps<'a'>) {
-	if (href && (href.startsWith('/') || href.startsWith('.')))
-		return (
-			<NavLink
-				to={href as any}
-				{...rest}
-				{...stylex.props([styles.base, style])}
-			>
-				{children}
-			</NavLink>
-		)
+function isInternal(href: string | undefined): href is string {
+	return !!href && (href.startsWith('/') || href.startsWith('.'))
+}
+
+function ExternalLink({ children, ...props }: ComponentProps<'a'>) {
 	return (
-		<a
-			href={href}
-			target='_blank'
-			rel='noreferrer'
-			{...rest}
-			{...stylex.props([styles.base, style])}
-		>
+		<a target='_blank' rel='noreferrer' {...props}>
 			{children}
 		</a>
 	)
+}
+
+export function A({ children, href, style, ...rest }: ReElemProps<'a'>) {
+	const props = { ...rest, children, ...stylex.props([styles.base, style]) }
+	if (isInternal(href)) return <NavLink to={href} {...props} />
+	return <ExternalLink href={href} {...props} />
 }

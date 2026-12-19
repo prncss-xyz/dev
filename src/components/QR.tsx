@@ -11,11 +11,9 @@ const styles = stylex.create({
 	},
 })
 
-async function QRCode({
-	alt,
-	href,
-	...props
-}: Omit<ComponentProps<'img'>, 'src'> & { href: string }) {
+type QRCodeProps = Omit<ComponentProps<'img'>, 'src'> & { href: string }
+
+async function QRCode({ alt, href, ...props }: QRCodeProps) {
 	const url = new URL(href.replace(/^\//, basePath), baseUrl).href
 	const svgString = await qr.toString(url, { type: 'svg' })
 	return (
@@ -28,15 +26,11 @@ async function QRCode({
 }
 
 export function QRView({ href, name }: { href: string; name: string }) {
+	const link = href.replace(/^\//, basePath)
 	return (
 		<Col align='center' gap='5'>
 			<QRCode alt={name} href={href} {...stylex.props(styles.qr)} />
-			<Box
-				fontSize='4'
-				fontWeight='bold'
-				as='a'
-				href={href.replace(/^\//, basePath)}
-			>
+			<Box fontSize='4' fontWeight='bold' as='a' href={link}>
 				{name}
 			</Box>
 		</Col>

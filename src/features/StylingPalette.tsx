@@ -1,7 +1,16 @@
 'use client'
 
 import * as stylex from '@stylexjs/stylex'
-import { lazy, Suspense, useRef, useState, type ReactNode } from 'react'
+import {
+	lazy,
+	Suspense,
+	useRef,
+	useState,
+	type Dispatch,
+	type ReactNode,
+	type RefObject,
+	type SetStateAction,
+} from 'react'
 
 import { Col } from '@/layouts/Box'
 import { breakpoints } from '@/layouts/tokens/breakpoints.stylex'
@@ -103,75 +112,118 @@ function contentBackground(
 	return `light-dark(${tint(light, lightLightness, chroma)}, ${tint(dark, darkLightness + level * darkLightnessPerLevel, chroma)})`
 }
 
-export function StylingPalette({
-	header,
-	children,
-}: {
-	header: ReactNode
+type StylingState = {
+	selected: Palette
+	level: number
+	baseFont: string
+	headingFont: string
+}
+
+type SetStylingState = Dispatch<SetStateAction<StylingState>>
+
+const initialState: StylingState = {
+	selected: defaultPalette,
+	level: defaultLevel,
+	baseFont: defaultFont,
+	headingFont: defaultFont,
+}
+
+const frameProps = {
+	fontFamily: 'base',
+	w: 'full',
+	grow: '1',
+	align: 'center',
+} as const
+
+const panelProps = {
+	w: 'full',
+	grow: '1',
+	pb: '6',
+	gap: '7',
+	align: 'center',
+	justify: 'start',
+} as const
+
+function withBaseFont(state: StylingState, baseFont: string) {
+	const { headingFont } = state
+	const follows = headingFont === state.baseFont
+	return { ...state, baseFont, headingFont: follows ? baseFont : headingFont }
+}
+
+function createHandlers(setState: SetStylingState) {
+	function patch(change: Partial<StylingState>) {
+		setState((state) => ({ ...state, ...change }))
+	}
+	return {
+		onBaseFont: (font: string) => setState((s) => withBaseFont(s, font)),
+		onHeadingFont: (headingFont: string) => patch({ headingFont }),
+		onReset: () => setState(initialState),
+		onSelect: (selected: Palette) => patch({ selected }),
+		onLevel: (level: number) => patch({ level }),
+	}
+}
+
+function useStyling() {
+	const [state, setState] = useState(initialState)
+	const controls = { ...state, ...createHandlers(setState), palettes }
+	return { state, controls }
+}
+
+function fontStyle(baseFont: string, headingFont: string) {
+	const changed = baseFont !== defaultFont || headingFont !== defaultFont
+	return (
+		changed &&
+		styles.fonts(`"${baseFont}", sans-serif`, `"${headingFont}", sans-serif`)
+	)
+}
+
+function frameStyle({ baseFont, headingFont, selected, level }: StylingState) {
+	return [
+		styles.frame,
+		fontStyle(baseFont, headingFont),
+		selected.style && styles.tint(contentBackground(selected.colors, level)),
+	]
+}
+
+type Controls = ReturnType<typeof useStyling>['controls']
+type ContainerRef = RefObject<HTMLElement | null>
+
+type PanelProps = {
+	state: StylingState
+	controls: Controls
+	container: ContainerRef
 	children: ReactNode
-}) {
-	const [selected, setSelected] = useState<Palette>(defaultPalette)
-	const [level, setLevel] = useState(defaultLevel)
-	const [baseFont, setBaseFont] = useState(defaultFont)
-	const [headingFont, setHeadingFont] = useState(defaultFont)
+}
+
+function DevControls(props: { controls: Controls; container: ContainerRef }) {
+	if (!StylingPaletteControls) return null
+	return (
+		<Suspense>
+			<StylingPaletteControls container={props.container} {...props.controls} />
+		</Suspense>
+	)
+}
+
+function Panel({ children, state, ...rest }: PanelProps) {
+	return (
+		<Col style={[styles.panel, state.selected.style]} {...panelProps}>
+			{children}
+			<DevControls {...rest} />
+		</Col>
+	)
+}
+
+type StylingPaletteProps = { header: ReactNode; children: ReactNode }
+
+export function StylingPalette({ header, children }: StylingPaletteProps) {
+	const { state, controls } = useStyling()
 	const frameRef = useRef<HTMLDivElement>(null)
 	return (
-		<Col
-			ref={frameRef}
-			fontFamily='base'
-			style={[
-				styles.frame,
-				(baseFont !== defaultFont || headingFont !== defaultFont) &&
-					styles.fonts(
-						`"${baseFont}", sans-serif`,
-						`"${headingFont}", sans-serif`,
-					),
-				selected.style &&
-					styles.tint(contentBackground(selected.colors, level)),
-			]}
-			w='full'
-			grow='1'
-			align='center'
-		>
+		<Col ref={frameRef} style={frameStyle(state)} {...frameProps}>
 			{header}
-			<Col
-				style={[styles.panel, selected.style]}
-				w='full'
-				grow='1'
-				pb='6'
-				gap='7'
-				align='center'
-				justify='start'
-			>
+			<Panel state={state} controls={controls} container={frameRef}>
 				{children}
-				{StylingPaletteControls && (
-					<Suspense>
-						<StylingPaletteControls
-							container={frameRef}
-							baseFont={baseFont}
-							headingFont={headingFont}
-							onBaseFont={(font) => {
-								setHeadingFont((heading) =>
-									heading === baseFont ? font : heading,
-								)
-								setBaseFont(font)
-							}}
-							onHeadingFont={setHeadingFont}
-							onReset={() => {
-								setSelected(defaultPalette)
-								setLevel(defaultLevel)
-								setBaseFont(defaultFont)
-								setHeadingFont(defaultFont)
-							}}
-							palettes={palettes}
-							selected={selected}
-							onSelect={setSelected}
-							level={level}
-							onLevel={setLevel}
-						/>
-					</Suspense>
-				)}
-			</Col>
+			</Panel>
 		</Col>
 	)
 }

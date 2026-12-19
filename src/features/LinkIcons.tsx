@@ -12,23 +12,33 @@ const mediaIcons = {
 	BlueSky: FaBluesky,
 } as const
 
+function MediaLinks() {
+	return links.map((link) => (
+		<IconLink
+			key={link.type}
+			title={link.type}
+			Icon={mediaIcons[link.type]}
+			href={link.payload}
+		/>
+	))
+}
+
+function RssLink() {
+	return (
+		<IconLink
+			href={basePath + 'rss.xml'}
+			title={globalMessages.rssFeed}
+			Icon={FaRss}
+			type='application/rss+xml'
+		/>
+	)
+}
+
 export function LinkIcons() {
 	return (
 		<Row gap='4'>
-			{links.map((link) => (
-				<IconLink
-					key={link.type}
-					title={link.type}
-					Icon={mediaIcons[link.type]}
-					href={link.payload}
-				/>
-			))}
-			<IconLink
-				href={basePath + 'rss.xml'}
-				title={globalMessages.rssFeed}
-				Icon={FaRss}
-				type='application/rss+xml'
-			/>
+			<MediaLinks />
+			<RssLink />
 		</Row>
 	)
 }

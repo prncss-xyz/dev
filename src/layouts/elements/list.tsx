@@ -59,45 +59,34 @@ function getDepthUlStyle(dataDepth: DataDepth) {
 	}
 }
 
-export function Ul({
-	'data-depth': dataDepth,
-	children,
-	style,
-	...props
-}: BoxProps<'ul'> & DataDepthProps) {
-	const depth = dataDepth !== undefined ? Number(dataDepth) : 0
-	const depthStyle = getDepthUlStyle(depth)
+function getDepth(dataDepth: DataDepth) {
+	return dataDepth !== undefined ? Number(dataDepth) : 0
+}
 
+type UlProps = BoxProps<'ul'> & DataDepthProps
+type OlProps = BoxProps<'ol'> & DataDepthProps
+
+export function Ul({ 'data-depth': dataDepth, style, ...props }: UlProps) {
+	const depth = getDepth(dataDepth)
 	return (
 		<Box
 			as='ul'
 			data-depth={depth}
 			{...props}
-			{...stylex.props(styles.ul, depthStyle, style)}
-		>
-			{children}
-		</Box>
+			{...stylex.props(styles.ul, getDepthUlStyle(depth), style)}
+		/>
 	)
 }
 
-export function Ol({
-	'data-depth': dataDepth,
-	children,
-	style,
-	...props
-}: BoxProps<'ol'> & DataDepthProps) {
-	const depth = dataDepth !== undefined ? Number(dataDepth) : 0
-	const depthStyle = getDepthOlStyle(depth)
-
+export function Ol({ 'data-depth': dataDepth, style, ...props }: OlProps) {
+	const olStyle = getDepthOlStyle(getDepth(dataDepth))
 	return (
 		<Box
 			as='ol'
 			data-depth={dataDepth}
 			{...props}
-			{...stylex.props(styles.ol, depthStyle, style)}
-		>
-			{children}
-		</Box>
+			{...stylex.props(styles.ol, olStyle, style)}
+		/>
 	)
 }
 

@@ -24,6 +24,17 @@ function hue(hex: string) {
 	return Math.atan2(bb, a)
 }
 
+function linearRgb(lightness: number, a: number, b: number) {
+	const l = (lightness + 0.3963377774 * a + 0.2158037573 * b) ** 3
+	const m = (lightness - 0.1055613458 * a - 0.0638541728 * b) ** 3
+	const s = (lightness - 0.0894841775 * a - 1.291485548 * b) ** 3
+	return [
+		4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s,
+		-1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s,
+		-0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s,
+	]
+}
+
 /**
  * Returns the sRGB hex color with the given OKLCH lightness and chroma and the
  * hue of `hex`, clipped to the sRGB gamut.
@@ -32,16 +43,9 @@ export function tint(hex: string, lightness: number, chroma: number) {
 	const h = hue(hex)
 	const a = chroma * Math.cos(h)
 	const b = chroma * Math.sin(h)
-	const l = (lightness + 0.3963377774 * a + 0.2158037573 * b) ** 3
-	const m = (lightness - 0.1055613458 * a - 0.0638541728 * b) ** 3
-	const s = (lightness - 0.0894841775 * a - 1.291485548 * b) ** 3
 	return (
 		'#' +
-		[
-			4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s,
-			-1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s,
-			-0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s,
-		]
+		linearRgb(lightness, a, b)
 			.map((c) => fromLinear(c).toString(16).padStart(2, '0'))
 			.join('')
 	)

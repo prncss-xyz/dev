@@ -66,83 +66,116 @@ const styles = stylex.create({
 	},
 })
 
-export default async function RootLayout({
-	children,
-}: {
-	children: ReactNode
-}) {
+type LayoutProps = { children: ReactNode }
+
+const headerRowProps = {
+	pb: '4',
+	gap: '5',
+	maxW: 'full',
+	w: 'readable',
+	wrap: true,
+	align: 'center',
+	justify: 'between',
+} as const
+
+const panelProps = { maxW: 'full', w: 'readable', bg: 'background' } as const
+
+const footerProps = {
+	justify: 'center',
+	py: '4',
+	color: 'accent',
+	gap: '4',
+} as const
+
+function PageLink({ slug, title }: { slug: string; title: string }) {
+	const to = '/' + (slug === 'about' ? '' : slug)
+	return (
+		<Box as={NavLink} to={to} style={styles.navLink} fontSize='4'>
+			{title}
+		</Box>
+	)
+}
+
+function PageLinks() {
+	return (
+		<Row gap='5' wrap>
+			{allPages.map((page) => (
+				<PageLink key={page.slug} slug={page.slug} title={page.title} />
+			))}
+		</Row>
+	)
+}
+
+function HeaderBar() {
+	return (
+		<Row style={styles.headerContents} {...headerRowProps}>
+			<Box as={NavLink} to='/' fontSize='5'>
+				{title}
+			</Box>
+			<PageLinks />
+		</Row>
+	)
+}
+
+function SiteHeader() {
+	return (
+		<Header style={styles.header}>
+			<Col w='full' align='center'>
+				<HeaderBar />
+			</Col>
+		</Header>
+	)
+}
+
+const faviconHref = basePath + 'images/favicon.svg'
+
+function Head() {
+	return (
+		<>
+			<PageMeta title={title} description={description} />
+			<link rel='icon' type='image/svg+xml' href={faviconHref} />
+			<DevStyleXInject />
+		</>
+	)
+}
+
+function Main({ children }: LayoutProps) {
+	return (
+		<Col {...panelProps} style={[styles.panel, styles.main]} as='main'>
+			<PageContents>{children}</PageContents>
+		</Col>
+	)
+}
+
+function Footer() {
+	return (
+		<Row
+			{...panelProps}
+			{...footerProps}
+			style={[styles.panel, styles.footer]}
+			as='footer'
+		>
+			<LinkIcons />
+		</Row>
+	)
+}
+
+function Shell({ children }: LayoutProps) {
+	return (
+		<Col minH='full' align='center' justify='between'>
+			<Head />
+			<StylingPalette header={<SiteHeader />}>
+				<Main>{children}</Main>
+				<Footer />
+			</StylingPalette>
+		</Col>
+	)
+}
+
+export default async function RootLayout({ children }: LayoutProps) {
 	return (
 		<NavigationProvider>
-			<Col minH='full' align='center' justify='between'>
-				<PageMeta title={title} description={description} />
-				<link
-					rel='icon'
-					type='image/svg+xml'
-					href={basePath + 'images/favicon.svg'}
-				/>
-				<DevStyleXInject />
-				<StylingPalette
-					header={
-						<Header style={styles.header}>
-							<Col w='full' align='center'>
-								<Row
-									style={styles.headerContents}
-									pb='4'
-									gap='5'
-									maxW='full'
-									w='readable'
-									wrap
-									align='center'
-									justify='between'
-								>
-									<Box as={NavLink} to='/' fontSize='5'>
-										{title}
-									</Box>
-									<Row gap='5' wrap>
-										{allPages.map(({ slug, title }) => {
-											const to = '/' + (slug === 'about' ? '' : slug)
-											return (
-												<Box
-													as={NavLink}
-													key={to}
-													to={to}
-													style={styles.navLink}
-													fontSize='4'
-												>
-													{title}
-												</Box>
-											)
-										})}
-									</Row>
-								</Row>
-							</Col>
-						</Header>
-					}
-				>
-					<Col
-						bg='background'
-						style={[styles.panel, styles.main]}
-						maxW='full'
-						w='readable'
-						as='main'
-					>
-						<PageContents>{children}</PageContents>
-					</Col>
-					<Row
-						maxW='full'
-						w='readable'
-						style={[styles.panel, styles.footer]}
-						justify='center'
-						py='4'
-						color='accent'
-						bg='background'
-						gap='4'
-						as='footer'
-					>
-						<LinkIcons />
-					</Row>
-				</StylingPalette>
-			</Col>
+			<Shell>{children}</Shell>
 		</NavigationProvider>
 	)
 }

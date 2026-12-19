@@ -11,20 +11,23 @@ const fontSizes = {
 	6: '1',
 } as const
 
-function createHeading(
-	baseElement: ElementType,
-	baseSize: 1 | 2 | 3 | 4 | 5 | 6,
-) {
-	return function Heading({ ...rest }: BoxProps<ElementType>) {
+const headingProps = {
+	fontFamily: 'heading',
+	fontWeight: 'semi',
+	pt: '3',
+	textAlign: 'center',
+} as const
+
+type Level = 1 | 2 | 3 | 4 | 5 | 6
+
+function createHeading(baseElement: ElementType, baseSize: Level) {
+	return function Heading(props: BoxProps<ElementType>) {
 		return (
 			<Box
 				as={baseElement}
-				fontFamily='heading'
-				fontWeight='semi'
-				pt='3'
-				textAlign='center'
+				{...headingProps}
 				fontSize={fontSizes[baseSize]}
-				{...rest}
+				{...props}
 			/>
 		)
 	}

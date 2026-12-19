@@ -17,11 +17,9 @@ const styles = stylex.create({
 	},
 })
 
-export function Svg({
-	children,
-	style,
-	...rest
-}: ReElemProps<'svg'> & BoxProps<'svg'>) {
+type SvgComponentProps = ReElemProps<'svg'> & BoxProps<'svg'>
+
+export function Svg({ children, style, ...rest }: SvgComponentProps) {
 	return (
 		<Box as='div' style={[styles.wrapper, style]}>
 			<svg {...(rest as SVGProps<SVGSVGElement>)} {...stylex.props(styles.svg)}>

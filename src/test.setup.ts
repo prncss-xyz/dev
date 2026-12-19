@@ -1,9 +1,9 @@
 import { vi } from 'vite-plus/test'
 
-;(globalThis as any).IS_REACT_ACT_ENVIRONMENT = true
+Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true })
 
 vi.mock('@stylexjs/stylex', () => ({
-	create: (x: any) => x,
+	create: <T>(x: T) => x,
 	props: () => ({}),
-	defineVars: (x: any) => x,
+	defineVars: <T>(x: T) => x,
 }))

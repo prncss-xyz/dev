@@ -1,58 +1,83 @@
-import { expect, test } from '@playwright/test'
+import { strict as assert } from 'node:assert'
+
+import { expect, type Locator, type Page, test } from '@playwright/test'
 import { buildBasePath } from '@prncss-xyz/react-utils'
+
+type Geometry = { height: number; top: number }
+type Step = readonly [scrollY: number, top: number]
+
+function scrollAndWait(value: number) {
+	return new Promise<number>((resolve) => {
+		window.addEventListener('scroll', () => resolve(window.scrollY), {
+			once: true,
+		})
+		window.scrollTo(0, value)
+	})
+}
+
+async function scrollTo(page: Page, y: number) {
+	const scrolled = await page.evaluate(scrollAndWait, y)
+	expect(scrolled).toBeCloseTo(y, 0)
+}
+
+function positionOf(header: Locator) {
+	return header.evaluate((element) => element.getBoundingClientRect().top)
+}
+
+async function expectTop(header: Locator, y: number) {
+	await expect.poll(() => positionOf(header)).toBeCloseTo(y, 0)
+}
+
+async function measure(header: Locator): Promise<Geometry> {
+	const box = await header.boundingBox()
+	assert(box)
+	return { height: box.height, top: box.y }
+}
+
+function distances({ height, top }: Geometry) {
+	const third = Math.round(height / 3)
+	const sixth = Math.round(height / 6)
+	const deep = top + height + 150
+	const revealed = deep - third + sixth - Math.ceil(height)
+	return { half: Math.round(height / 2), third, sixth, deep, revealed }
+}
+
+function hideSteps(geometry: Geometry): Step[] {
+	const { half, third, sixth, deep } = distances(geometry)
+	const { height, top } = geometry
+	return [
+		[top + half, -half],
+		[deep, -height],
+		[deep - third, -height + third],
+		[deep - third + sixth, -height + third - sixth],
+	]
+}
+
+function revealSteps(geometry: Geometry): Step[] {
+	const { half, revealed } = distances(geometry)
+	return [
+		[revealed, 0],
+		[revealed - 30, 0],
+		[revealed - 30 + half, -half],
+		[0, geometry.top],
+	]
+}
+
+async function openHome(page: Page, width: number) {
+	await page.setViewportSize({ width, height: 400 })
+	await page.goto(buildBasePath(process.env))
+	await page.waitForLoadState('networkidle')
+}
 
 for (const width of [1280, 390]) {
 	test(`navbar follows scroll direction at ${width}px`, async ({ page }) => {
-		await page.setViewportSize({ width, height: 400 })
-		await page.goto(buildBasePath(process.env))
-		await page.waitForLoadState('networkidle')
+		await openHome(page, width)
 		const header = page.getByRole('banner')
-		const initial = await header.boundingBox()
-		expect(initial).not.toBeNull()
-		const height = initial!.height
-		const top = initial!.y
-		const half = Math.round(height / 2)
-		const third = Math.round(height / 3)
-		const sixth = Math.round(height / 6)
-		function position() {
-			return header.evaluate((element) => element.getBoundingClientRect().top)
+		const geometry = await measure(header)
+		for (const [y, top] of [...hideSteps(geometry), ...revealSteps(geometry)]) {
+			await scrollTo(page, y)
+			await expectTop(header, top)
 		}
-		async function scroll(y: number) {
-			const scrolled = await page.evaluate(
-				(value) =>
-					new Promise<number>((resolve) => {
-						window.addEventListener('scroll', () => resolve(window.scrollY), {
-							once: true,
-						})
-						window.scrollTo(0, value)
-					}),
-				y,
-			)
-			expect(scrolled).toBeCloseTo(y, 0)
-		}
-		async function expectTop(y: number) {
-			await expect.poll(position).toBeCloseTo(y, 0)
-		}
-
-		await scroll(top + half)
-		await expectTop(-half)
-		const deep = top + height + 150
-		await scroll(deep)
-		await expectTop(-height)
-		await scroll(deep - third)
-		await expectTop(-height + third)
-		// Reversing before fully revealed should hide by the same distance.
-		await scroll(deep - third + sixth)
-		await expectTop(-height + third - sixth)
-		const revealed = deep - third + sixth - Math.ceil(height)
-		await scroll(revealed)
-		await expectTop(0)
-		await scroll(revealed - 30)
-		await expectTop(0)
-		await scroll(revealed - 30 + half)
-		await expectTop(-half)
-		await scroll(0)
-		await expectTop(top)
-		expect((await header.boundingBox())!.height).toBe(height)
+		expect((await measure(header)).height).toBe(geometry.height)
 	})
 }

@@ -8,22 +8,29 @@ import { MD } from '@/layouts/elements/MD'
 import { globalMessages } from '@/messages'
 import { getOne } from '@/utils/getOne'
 
+const backLinkProps = {
+	to: '/blog',
+	title: globalMessages.backToBlog,
+	'aria-label': globalMessages.backToBlog,
+	color: 'muted',
+} as const
+
+function BackLink() {
+	return (
+		<Row>
+			<Box as={NavLink} {...backLinkProps}>
+				<FaChevronLeft aria-hidden='true' focusable='false' size={16} />
+			</Box>
+		</Row>
+	)
+}
+
 export default async function BlogPage({ slug }: { slug: string }) {
 	const blog = getOne(allBlogs, (blog) => blog.slug === slug)
 	return (
 		<Col p='5' grow='1'>
 			<PageMeta {...blog} />
-			<Row>
-				<Box
-					as={NavLink}
-					to='/blog'
-					title={globalMessages.backToBlog}
-					aria-label={globalMessages.backToBlog}
-					color='muted'
-				>
-					<FaChevronLeft aria-hidden='true' focusable='false' size={16} />
-				</Box>
-			</Row>
+			<BackLink />
 			<MD>{blog.content}</MD>
 		</Col>
 	)

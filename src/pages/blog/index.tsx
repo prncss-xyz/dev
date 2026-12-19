@@ -16,27 +16,37 @@ const sortedBlogs = allBlogs.toSorted(
 	(a, b) => new Date(b.date).getTime() - new Date(a.date).getTime(),
 )
 
+type Post = (typeof allBlogs)[number]
+
+function PostItem({ post }: { post: Post }) {
+	return (
+		<li>
+			<NavLink to={`/blog/${post._meta.path}`}>
+				<Col>
+					<H2 textAlign='left'>{post.title}</H2>
+					<div>{post.date}</div>
+				</Col>
+			</NavLink>
+		</li>
+	)
+}
+
+function PostList() {
+	return (
+		<Col as='ul' gap='6'>
+			{sortedBlogs.map((post) => (
+				<PostItem key={post.slug} post={post} />
+			))}
+		</Col>
+	)
+}
+
 export default async function PostsIndex() {
 	return (
 		<Col p='5' grow='1'>
 			<PageMeta {...page} />
 			<MD>{page.content}</MD>
-			{sortedBlogs.length ? (
-				<Col as='ul' gap='6'>
-					{sortedBlogs.map((post) => (
-						<li key={post.slug}>
-							<NavLink to={`/blog/${post._meta.path}`}>
-								<Col>
-									<H2 textAlign='left'>{post.title}</H2>
-									<div>{post.date}</div>
-								</Col>
-							</NavLink>
-						</li>
-					))}
-				</Col>
-			) : (
-				globalMessages.comingSoon
-			)}
+			{sortedBlogs.length ? <PostList /> : globalMessages.comingSoon}
 		</Col>
 	)
 }
