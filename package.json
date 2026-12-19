@@ -23,7 +23,7 @@
 		"check:tsc": "vp run tsc:changed",
 		"check:knip": "knip --production --cache",
 		"check:box": "gen-box src/layouts/box.config.ts --check",
-		"fix": "vp check --fix",
+		"fix": "coach",
 		"dev:storybook": "storybook dev",
 		"build:storybook": "storybook build"
 	},
@@ -53,7 +53,7 @@
 		"@content-collections/core": "^0.15.5",
 		"@content-collections/vite": "^0.3.2",
 		"@playwright/test": "1.66.0",
-		"@prncss-xyz/config": "^0.7.0",
+		"@prncss-xyz/config": "^0.8.0",
 		"@storybook/addon-docs": "^11.0.4",
 		"@storybook/react": "^11.0.4",
 		"@storybook/react-vite": "^11.0.4",

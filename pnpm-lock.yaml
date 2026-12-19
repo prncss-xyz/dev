@@ -281,8 +281,8 @@ importers:
         specifier: 1.66.0
         version: 1.66.0
       '@prncss-xyz/config':
-        specifier: ^0.7.0
-        version: 0.7.0(@oxc-project/types@0.162.0)(oxfmt@0.82.0(vite-plus@1.10.0(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.0)(terser@5.51.4)(typescript@7.0.2)(yaml@2.9.1)))(oxlint@1.97.0(vite-plus@1.10.0(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.0)(terser@5.51.4)(typescript@7.0.2)(yaml@2.9.1)))(tsrs@7.1.0-rc.1)
+        specifier: ^0.8.0
+        version: 0.8.0(@oxc-project/types@0.162.0)(oxfmt@0.82.0(vite-plus@1.10.0(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.0)(terser@5.51.4)(typescript@7.0.2)(yaml@2.9.1)))(oxlint@1.97.0(vite-plus@1.10.0(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.0)(terser@5.51.4)(typescript@7.0.2)(yaml@2.9.1)))(tsrs@7.1.0-rc.1)(vite-plus@1.10.0(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.0)(terser@5.51.4)(typescript@7.0.2)(yaml@2.9.1))
       '@storybook/addon-docs':
         specifier: ^11.0.4
         version: 11.0.4(@types/react@19.3.3)(storybook@11.0.4(@types/react@19.3.3)(react@19.3.1))
@@ -2009,13 +2009,17 @@ packages:
   '@polka/url@1.0.0-next.29':
     resolution: {integrity: sha512-wwQAWhWSuHaag8c4q/KN/vCoeOJYshAIvMQwD4GpSb3OiZklFfvAgmj0VCBBImRpuF/aFgIRzllXlVX93Jevww==}
 
-  '@prncss-xyz/config@0.7.0':
-    resolution: {integrity: sha512-A5jyYDRTTtCvGJ5/lJBKLFD6MdiG3Xw/rTW/U5nUHtc1WYueiYaWuGRlgk3ET2m78D/LDtbenZYnDKtq7/vRnA==}
+  '@prncss-xyz/config@0.8.0':
+    resolution: {integrity: sha512-FGmpGaYSeXs5uENodUi4bhuFu37lnW5KYAQzzBA+QcOF+miJP/SthX5HgjNeFa9/sb8ym7tV3CatT8OfsNwjHg==}
     hasBin: true
     peerDependencies:
       oxfmt: ^0
       oxlint: ^1
       tsrs: '>=7.1.0-beta.tsrs4'
+      vite-plus: ^1
+    peerDependenciesMeta:
+      vite-plus:
+        optional: true
 
   '@prncss-xyz/react-utils@0.10.0':
     resolution: {integrity: sha512-GPqm/NoQjxjjr2TL4Trtj0pwssY3uMslDDiV+7Rh/X6Iaet2SBtRhP0V76WxpNblA8f4tXC5aBs20EDqgM3acg==}
@@ -5813,7 +5817,7 @@ snapshots:
 
   '@polka/url@1.0.0-next.29': {}
 
-  '@prncss-xyz/config@0.7.0(@oxc-project/types@0.162.0)(oxfmt@0.82.0(vite-plus@1.10.0(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.0)(terser@5.51.4)(typescript@7.0.2)(yaml@2.9.1)))(oxlint@1.97.0(vite-plus@1.10.0(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.0)(terser@5.51.4)(typescript@7.0.2)(yaml@2.9.1)))(tsrs@7.1.0-rc.1)':
+  '@prncss-xyz/config@0.8.0(@oxc-project/types@0.162.0)(oxfmt@0.82.0(vite-plus@1.10.0(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.0)(terser@5.51.4)(typescript@7.0.2)(yaml@2.9.1)))(oxlint@1.97.0(vite-plus@1.10.0(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.0)(terser@5.51.4)(typescript@7.0.2)(yaml@2.9.1)))(tsrs@7.1.0-rc.1)(vite-plus@1.10.0(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.0)(terser@5.51.4)(typescript@7.0.2)(yaml@2.9.1))':
     dependencies:
       '@stylexjs/eslint-plugin': 0.19.2
       magic-string: 1.4.5
@@ -5822,6 +5826,8 @@ snapshots:
       oxfmt: 0.82.0(vite-plus@1.10.0(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.0)(terser@5.51.4)(typescript@7.0.2)(yaml@2.9.1))
       oxlint: 1.97.0(vite-plus@1.10.0(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.0)(terser@5.51.4)(typescript@7.0.2)(yaml@2.9.1))
       tsrs: 7.1.0-rc.1
+    optionalDependencies:
+      vite-plus: 1.10.0(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(esbuild@0.28.2)(jiti@2.7.0)(playwright@1.66.0)(terser@5.51.4)(typescript@7.0.2)(yaml@2.9.1)
     transitivePeerDependencies:
       - '@oxc-project/types'
       - rolldown

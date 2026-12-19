@@ -104,7 +104,12 @@ export default defineConfig({
 					stylexRootCssInjectionTarget,
 				),
 		react({ compiler: true }),
-		contentCollections({ isEnabled: () => !process.env.VITEST }),
+		contentCollections({
+			isEnabled: (config) =>
+				!process.env.VITEST &&
+				(config.mode === 'production' ||
+					('command' in config && config.command === 'serve')),
+		}),
 		ViteWebfontDownload(viteWebfontDownloadConfig),
 		injectWebfontToCss(),
 	],
@@ -235,7 +240,7 @@ export default defineConfig({
 		},
 	},
 	staged: {
-		'*': 'vp check --fix',
+		'*': 'coach',
 	},
 	test: {
 		coverage: {
