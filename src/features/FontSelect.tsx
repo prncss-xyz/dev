@@ -8,9 +8,9 @@ import {
 	SelectField,
 	SelectOption,
 	SelectPopup,
-} from './controlParts.dev'
-import type { Container } from './controlsProps.dev'
-import { fonts } from './fonts.dev'
+} from './controlParts'
+import type { Container } from './controlsProps'
+import { fonts } from './fonts'
 
 const styles = stylex.create({
 	fontPreview: (family: string) => ({ fontFamily: `"${family}", sans-serif` }),

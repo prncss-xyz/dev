@@ -11,9 +11,9 @@ import {
 	SelectField,
 	SelectOption,
 	SelectPopup,
-} from './controlParts.dev'
-import type { ControlsProps } from './controlsProps.dev'
-import { stylingMessages } from './stylingMessages.dev'
+} from './controlParts'
+import type { ControlsProps } from './controlsProps'
+import { stylingMessages } from './stylingMessages'
 import type { Palette } from './StylingPalette'
 
 const styles = stylex.create({

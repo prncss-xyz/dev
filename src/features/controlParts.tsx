@@ -11,7 +11,7 @@ import { devSizes } from '@/layouts/tokens/devSizes.stylex'
 import { spaces } from '@/layouts/tokens/spaces.stylex'
 import { zIndices } from '@/layouts/tokens/zIndices.stylex'
 
-import type { Container } from './controlsProps.dev'
+import type { Container } from './controlsProps'
 
 export const controlStyles = stylex.create({
 	positioner: {

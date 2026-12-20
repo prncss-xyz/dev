@@ -4,7 +4,6 @@ import { fileURLToPath } from 'node:url'
 
 import contentCollections from '@content-collections/vite'
 import { buildBasePath, injectWebfontToCss } from '@prncss-xyz/react-utils/vite'
-import stylex from '@stylexjs/unplugin'
 import react from '@vitejs/plugin-react'
 import { ViteWebfontDownload } from 'vite-plugin-webfont-dl'
 import { defineConfig } from 'vite-plus'
@@ -12,6 +11,7 @@ import { defineConfig } from 'vite-plus'
 import { viteWebfontDownloadConfig } from './fontConstants'
 import fmt from './oxfmt.config'
 import lint from './oxlint.config'
+import { paletteStylex } from './paletteStylex'
 import {
 	stylexInjectOnlyIntoTarget,
 	stylexLightningCssOptions,
@@ -53,7 +53,6 @@ function currentBranch() {
  */
 const gitBranchPlugin = {
 	name: 'git-branch',
-	apply: 'serve',
 	resolveId(id: string) {
 		if (id === gitBranchId) return resolvedGitBranchId
 	},
@@ -87,7 +86,7 @@ export default defineConfig({
 		process.env.VITEST
 			? null
 			: stylexInjectOnlyIntoTarget(
-					stylex.vite({
+					paletteStylex(false, {
 						env: {
 							basePath: buildBasePath(process.env),
 						},
@@ -98,11 +97,11 @@ export default defineConfig({
 						devPersistToDisk: true,
 						lightningcssOptions: stylexLightningCssOptions,
 						cssInjectionTarget: stylexRootCssInjectionTarget,
-						runtimeInjection: false,
 						useCSSLayers: { before: ['reset'] },
 					}),
 					stylexRootCssInjectionTarget,
 				),
+		paletteStylex(true),
 		react({ compiler: true }),
 		contentCollections({
 			isEnabled: (config) =>

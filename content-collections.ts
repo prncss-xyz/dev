@@ -33,6 +33,7 @@ const pages = defineCollection({
 	name: 'pages',
 	schema: z.object({
 		title: z.string(),
+		listed: z.boolean().default(true),
 		content: z.string(),
 		description: z.string().optional(),
 	}),

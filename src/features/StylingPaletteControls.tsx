@@ -14,12 +14,12 @@ import { spaces } from '@/layouts/tokens/spaces.stylex'
 import { zIndices } from '@/layouts/tokens/zIndices.stylex'
 import { buildGoogleFontsCss2Url } from '@/utils/fontConstants'
 
-import { controlStyles } from './controlParts.dev'
-import type { ControlsProps } from './controlsProps.dev'
-import { fonts } from './fonts.dev'
-import { FontSelect } from './FontSelect.dev'
-import { PaletteSelect } from './PaletteSelect.dev'
-import { stylingMessages } from './stylingMessages.dev'
+import { controlStyles } from './controlParts'
+import type { ControlsProps } from './controlsProps'
+import { fonts } from './fonts'
+import { FontSelect } from './FontSelect'
+import { PaletteSelect } from './PaletteSelect'
+import { stylingMessages } from './stylingMessages'
 
 const styles = stylex.create({
 	trigger: {
@@ -221,8 +221,8 @@ function ControlsPopup(props: ControlsProps) {
 }
 
 /**
- * Development-only popover choosing the site palette and its hue intensity.
- * Loaded lazily so production builds neither bundle nor style it.
+ * Lazily loaded popover choosing the site palette and its hue intensity.
+ * Its styles and font stylesheets load with the controls after activation.
  */
 export function StylingPaletteControls(props: ControlsProps) {
 	return (

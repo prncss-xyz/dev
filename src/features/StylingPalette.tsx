@@ -3,6 +3,7 @@
 import * as stylex from '@stylexjs/stylex'
 import {
 	lazy,
+	useSyncExternalStore,
 	Suspense,
 	useRef,
 	useState,
@@ -11,6 +12,7 @@ import {
 	type RefObject,
 	type SetStateAction,
 } from 'react'
+import { useRouter } from 'waku'
 
 import { Col } from '@/layouts/Box'
 import { breakpoints } from '@/layouts/tokens/breakpoints.stylex'
@@ -91,13 +93,11 @@ const defaultFont = 'Nunito'
 
 export type Palette = (typeof palettes)[number]
 
-const StylingPaletteControls = import.meta.env.DEV
-	? lazy(() =>
-			import('./StylingPaletteControls.dev').then((module) => ({
-				default: module.StylingPaletteControls,
-			})),
-		)
-	: null
+const StylingPaletteControls = lazy(() =>
+	import('./StylingPaletteControls').then((module) => ({
+		default: module.StylingPaletteControls,
+	})),
+)
 
 const lightLightness = 0.9288
 const darkLightness = 0.1596
@@ -195,8 +195,32 @@ type PanelProps = {
 	children: ReactNode
 }
 
+function subscribeHydration() {
+	return () => {}
+}
+function clientSnapshot() {
+	return true
+}
+function serverSnapshot() {
+	return false
+}
+
+function useControlsActive() {
+	const { path } = useRouter()
+	const hydrated = useSyncExternalStore(
+		subscribeHydration,
+		clientSnapshot,
+		serverSnapshot,
+	)
+	const [active, setActive] = useState(false)
+	if (hydrated && (import.meta.env.DEV || path === '/dev') && !active)
+		setActive(true)
+	return active
+}
+
 function DevControls(props: { controls: Controls; container: ContainerRef }) {
-	if (!StylingPaletteControls) return null
+	const active = useControlsActive()
+	if (!active) return null
 	return (
 		<Suspense>
 			<StylingPaletteControls container={props.container} {...props.controls} />

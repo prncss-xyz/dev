@@ -99,9 +99,11 @@ function PageLink({ slug, title }: { slug: string; title: string }) {
 function PageLinks() {
 	return (
 		<Row gap='5' wrap>
-			{allPages.map((page) => (
-				<PageLink key={page.slug} slug={page.slug} title={page.title} />
-			))}
+			{allPages
+				.filter((page) => page.listed)
+				.map((page) => (
+					<PageLink key={page.slug} slug={page.slug} title={page.title} />
+				))}
 		</Row>
 	)
 }

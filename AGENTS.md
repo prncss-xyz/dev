@@ -37,6 +37,10 @@ Component tests assert message keys, never wording: under Vitest (`MODE === 'tes
 
 Proper names that are never translated, such as service or brand names, are data rather than natural language: keep them in a data module next to the values they label, not in messages.
 
+### Styling palette
+
+The palette controls are available in production after visiting the unlisted `/dev` Markdown sampler. Activation and selections persist across client navigation. Direct home visits do not load the controls or their font stylesheets. Keep the controls and their data behind the dynamic import in `StylingPalette.tsx`. Their private StyleX rules use scoped runtime injection in `vite.config.ts` so they are absent from the initial site stylesheet. The development server activates the controls by default. Pages with `listed: false` are omitted from header navigation.
+
 ### Development-only Code
 
 Put dev-only UI in a `*.dev.tsx` module and load it with `lazy(() => import(...))` behind `import.meta.env.DEV`. Put dev-only data and messages in a `*.dev.ts` module, imported only from other dev modules. Production builds stub `*.dev.ts` and `*.dev.tsx` modules (see `stubDevModules` in `vite.config.ts`), which keeps their StyleX rules and dev-only strings or data out of the build; an `import.meta.env.DEV` branch alone still ships them. Tokens used only by dev modules go in a `dev*.stylex.ts` file under `src/layouts/tokens/`, imported only from dev modules and not feeding `box.config.ts`, so they stay out of the build.
@@ -48,5 +52,5 @@ We use React compiler. **NEVER** use `useMemo` or `useCallback`.
 ## Boundaries & Guardrails
 
 - **DO NOT** use default CSS selectors or add raw styles outside of StyleX, except when defining styles in layout reset/reset.css.
-- **ALWAYS** take continuous values (lengths, sizes, spacing, radii, border widths, z-indices, colors, durations, font sizes and weights) from the StyleX tokens in `src/layouts/tokens/`; when none fits, add a token there (then run `pnpm gen:box` if the file feeds `box.config.ts`). Keywords (`flex-start`, `auto`, `none`, `inherit`), the neutral values `0` and `100%`, and CSS functions such as `calc()` stay inline, but the values inside the functions are tokens. The styles `StylingPalette` (`src/features/StylingPalette.tsx`) injects into the page, such as palette colors, pattern backgrounds and computed tints, are a dev experiment and take raw values freely; its own controls UI (`StylingPaletteControls.dev.tsx` and the `*.dev.tsx` parts it uses: `controlParts.dev.tsx`, `FontSelect.dev.tsx`, `PaletteSelect.dev.tsx`) follows this rule.
+- **ALWAYS** take continuous values (lengths, sizes, spacing, radii, border widths, z-indices, colors, durations, font sizes and weights) from the StyleX tokens in `src/layouts/tokens/`; when none fits, add a token there (then run `pnpm gen:box` if the file feeds `box.config.ts`). Keywords (`flex-start`, `auto`, `none`, `inherit`), the neutral values `0` and `100%`, and CSS functions such as `calc()` stay inline, but the values inside the functions are tokens. The styles `StylingPalette` (`src/features/StylingPalette.tsx`) injects into the page, such as palette colors, pattern backgrounds and computed tints, are a dev experiment and take raw values freely; its own controls UI (`StylingPaletteControls.tsx` and the parts it uses: `controlParts.tsx`, `FontSelect.tsx`, `PaletteSelect.tsx`) follows this rule.
 - **ALWAYS** run `pnpm exec vp run pre_commit`.
