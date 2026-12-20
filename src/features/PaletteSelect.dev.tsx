@@ -4,7 +4,7 @@ import { Select } from '@base-ui/react/select'
 import * as stylex from '@stylexjs/stylex'
 
 import { Row } from '@/layouts/Box'
-import { sizes } from '@/layouts/tokens/sizes.stylex'
+import { devSizes } from '@/layouts/tokens/devSizes.stylex'
 
 import {
 	ignoreNull,
@@ -19,8 +19,8 @@ import type { Palette } from './StylingPalette'
 const styles = stylex.create({
 	swatch: (color: string) => ({
 		backgroundColor: color,
-		width: sizes.swatch,
-		height: sizes.swatch,
+		width: devSizes.swatch,
+		height: devSizes.swatch,
 	}),
 })
 

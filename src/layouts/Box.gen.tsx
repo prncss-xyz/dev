@@ -33,7 +33,6 @@ const hStyles = stylex.create({
 	full: { height: sizes.full },
 	readable: { height: sizes.readable },
 	halfViewport: { height: sizes.halfViewport },
-	swatch: { height: sizes.swatch },
 })
 
 const maxHStyles = stylex.create({
@@ -41,7 +40,6 @@ const maxHStyles = stylex.create({
 	full: { maxHeight: sizes.full },
 	readable: { maxHeight: sizes.readable },
 	halfViewport: { maxHeight: sizes.halfViewport },
-	swatch: { maxHeight: sizes.swatch },
 })
 
 const maxWStyles = stylex.create({
@@ -49,7 +47,6 @@ const maxWStyles = stylex.create({
 	full: { maxWidth: sizes.full },
 	readable: { maxWidth: sizes.readable },
 	halfViewport: { maxWidth: sizes.halfViewport },
-	swatch: { maxWidth: sizes.swatch },
 })
 
 const minHStyles = stylex.create({
@@ -57,7 +54,6 @@ const minHStyles = stylex.create({
 	full: { minHeight: sizes.full },
 	readable: { minHeight: sizes.readable },
 	halfViewport: { minHeight: sizes.halfViewport },
-	swatch: { minHeight: sizes.swatch },
 })
 
 const minWStyles = stylex.create({
@@ -65,7 +61,6 @@ const minWStyles = stylex.create({
 	full: { minWidth: sizes.full },
 	readable: { minWidth: sizes.readable },
 	halfViewport: { minWidth: sizes.halfViewport },
-	swatch: { minWidth: sizes.swatch },
 })
 
 const wStyles = stylex.create({
@@ -73,7 +68,6 @@ const wStyles = stylex.create({
 	full: { width: sizes.full },
 	readable: { width: sizes.readable },
 	halfViewport: { width: sizes.halfViewport },
-	swatch: { width: sizes.swatch },
 })
 
 const pStyles = stylex.create({
@@ -336,12 +330,12 @@ type BoxBaseProps<E extends React.ElementType = React.ElementType> = {
 	as?: E
 	flex?: 'col' | 'row'
 	wrap?: boolean
-	h?: 'none' | 'full' | 'readable' | 'halfViewport' | 'swatch'
-	maxH?: 'none' | 'full' | 'readable' | 'halfViewport' | 'swatch'
-	maxW?: 'none' | 'full' | 'readable' | 'halfViewport' | 'swatch'
-	minH?: 'none' | 'full' | 'readable' | 'halfViewport' | 'swatch'
-	minW?: 'none' | 'full' | 'readable' | 'halfViewport' | 'swatch'
-	w?: 'none' | 'full' | 'readable' | 'halfViewport' | 'swatch'
+	h?: 'none' | 'full' | 'readable' | 'halfViewport'
+	maxH?: 'none' | 'full' | 'readable' | 'halfViewport'
+	maxW?: 'none' | 'full' | 'readable' | 'halfViewport'
+	minH?: 'none' | 'full' | 'readable' | 'halfViewport'
+	minW?: 'none' | 'full' | 'readable' | 'halfViewport'
+	w?: 'none' | 'full' | 'readable' | 'halfViewport'
 	p?: 'none' | '1' | '2' | '3' | '4' | '5' | '6' | '7' | '8'
 	pb?: 'none' | '1' | '2' | '3' | '4' | '5' | '6' | '7' | '8'
 	pl?: 'none' | '1' | '2' | '3' | '4' | '5' | '6' | '7' | '8'
