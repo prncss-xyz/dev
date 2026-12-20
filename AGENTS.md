@@ -17,6 +17,8 @@ Do not define raw flex/grid containers manually if the layout components in `src
 - `<Row>`: Horizontal flexbox layout
 - `<Box>`: Standard styled div block
 
+For Box props, edit `src/layouts/box.config.ts` and run `pnpm gen:box` to regenerate `src/layouts/Box.gen.tsx`. `pnpm check:box` checks that the generated file is current.
+
 ### Interactive Components
 
 Build interaction (popovers, menus, dialogs, single or multiple choice, tabs, etc.) from Base UI (`@base-ui/react`), whose docs ship in `node_modules/@base-ui/react/docs/`. Keep a native element when it fully handles the interaction and the Base UI part would only add styling work, as with `<input type='range'>`.
