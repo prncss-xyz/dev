@@ -84,23 +84,26 @@ function ControlsTrigger() {
 	)
 }
 
-function BaseFontSelect(props: ControlsProps) {
-	return (
-		<FontSelect
-			label={stylingMessages.baseFont}
-			value={props.baseFont}
-			onChange={props.onBaseFont}
-			container={props.container}
-		/>
-	)
+function fontBindings(props: ControlsProps) {
+	return {
+		base: [stylingMessages.baseFont, props.baseFont, props.onBaseFont],
+		heading: [
+			stylingMessages.headingFont,
+			props.headingFont,
+			props.onHeadingFont,
+		],
+	} as const
 }
 
-function HeadingFontSelect(props: ControlsProps) {
+type FontFieldProps = ControlsProps & { kind: 'base' | 'heading' }
+
+function FontField({ kind, ...props }: FontFieldProps) {
+	const [label, value, onChange] = fontBindings(props)[kind]
 	return (
 		<FontSelect
-			label={stylingMessages.headingFont}
-			value={props.headingFont}
-			onChange={props.onHeadingFont}
+			label={label}
+			value={value}
+			onChange={onChange}
 			container={props.container}
 		/>
 	)
@@ -195,8 +198,8 @@ function Actions(props: ControlsProps) {
 function ControlsBody(props: ControlsProps) {
 	return (
 		<Col gap='3'>
-			<BaseFontSelect {...props} />
-			<HeadingFontSelect {...props} />
+			<FontField {...props} kind='base' />
+			<FontField {...props} kind='heading' />
 			<PaletteSelect {...props} />
 			<IntensitySlider {...props} />
 			<Actions {...props} />
