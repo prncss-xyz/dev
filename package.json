@@ -14,7 +14,7 @@
 		"dev:start": "vp run start",
 		"typegen": "waku router typegen",
 		"gen:box": "gen-box src/layouts/box.config.ts",
-		"prepare": "git config --local --get core.hooksPath >/dev/null 2>&1 || vp config",
+		"prepare": "test -d .vite-hooks/_ || vp config",
 		"dev:test:units": "vp run test:units --watch",
 		"check:test:units": "vp run test:units",
 		"check:test:e2e": "playwright test",
