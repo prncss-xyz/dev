@@ -295,9 +295,6 @@ importers:
       '@stylexjs/unplugin':
         specifier: ^0.19.2
         version: 0.19.2(supports-color@8.1.1)(unplugin@2.3.11)
-      '@types/mdast':
-        specifier: ^4.0.4
-        version: 4.0.4
       '@types/qrcode':
         specifier: ^1.5.6
         version: 1.5.6
